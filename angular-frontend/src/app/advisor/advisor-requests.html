@@ -1,0 +1,70 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Credit requests</h2>
+    <button class="btn btn-outline-secondary btn-sm" (click)="load()">
+      <i class="bi bi-arrow-clockwise"></i> Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (requests(); as list) {
+    @if (list.length === 0) {
+      <p class="text-muted">No requests yet.</p>
+    } @else {
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Duration</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of list; track r.reference) {
+            <tr>
+              <td>{{ r.reference }}</td>
+              <td class="small">{{ r.customerId }}</td>
+              <td>{{ r.amount }}</td>
+              <td>{{ r.durationMonths }} months</td>
+              <td>
+                @switch (r.status) {
+                  @case ('EN_ATTENTE') { <span class="badge bg-warning text-dark">Pending</span> }
+                  @case ('ACCEPTEE') { <span class="badge bg-success">Accepted</span> }
+                  @case ('REFUSEE') { <span class="badge bg-danger">Refused</span> }
+                }
+              </td>
+              <td>{{ r.createdAt | date: 'short' }}</td>
+              <td>
+                @if (r.status === 'EN_ATTENTE') {
+                  @if (refusing() === r.reference) {
+                    <div class="d-flex gap-2">
+                      <input #reasonInput class="form-control form-control-sm" placeholder="Reason for refusal" />
+                      <button class="btn btn-sm btn-danger" (click)="refuse(r.reference, reasonInput.value)">Confirm</button>
+                      <button class="btn btn-sm btn-outline-secondary" (click)="refusing.set(null)">Cancel</button>
+                    </div>
+                  } @else {
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-sm btn-success" (click)="accept(r.reference)">Accept</button>
+                      <button class="btn btn-sm btn-outline-danger" (click)="refusing.set(r.reference)">Refuse</button>
+                    </div>
+                  }
+                } @else if (r.decisionReason) {
+                  <span class="small text-muted">{{ r.decisionReason }}</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  } @else if (!error()) {
+    <p class="text-muted">Loading…</p>
+  }
+</div>

@@ -1,0 +1,33 @@
+<div class="container py-4" style="max-width: 640px">
+  <h2 class="mb-3">New credit request</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="card card-body">
+    <div class="mb-3">
+      <label class="form-label" for="amount">Amount (EUR)</label>
+      <input id="amount" type="number" class="form-control" formControlName="amount" min="1" step="0.01" />
+      @if (form.controls.amount.touched && form.controls.amount.invalid) {
+        <div class="text-danger small">Amount must be at least 1.</div>
+      }
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="duration">Duration (months)</label>
+      <input id="duration" type="number" class="form-control" formControlName="durationMonths" min="1" max="360" />
+      @if (form.controls.durationMonths.touched && form.controls.durationMonths.invalid) {
+        <div class="text-danger small">Duration must be between 1 and 360 months.</div>
+      }
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+      {{ submitting() ? 'Submitting…' : 'Submit request' }}
+    </button>
+  </form>
+
+  @if (result(); as r) {
+    <div class="alert alert-success mt-3">
+      Request <strong>{{ r.reference }}</strong> created (status: {{ r.status }}).
+      <a routerLink="/my-requests" class="alert-link">View my requests</a>
+    </div>
+  }
+  @if (error()) {
+    <div class="alert alert-danger mt-3">{{ error() }}</div>
+  }
+</div>

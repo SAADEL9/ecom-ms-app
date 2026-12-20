@@ -3,6 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {AsyncPipe} from '@angular/common';
 import {Account, AccountListState, RequestStatus} from '../model/account.model';
 import {catchError, map, Observable, of} from 'rxjs';
+import {GATEWAY_URL} from '../api';
 
 @Component({
   imports: [
@@ -15,7 +16,7 @@ import {catchError, map, Observable, of} from 'rxjs';
 export class Accounts {
   private http= inject(HttpClient);
   accounts$ : Observable<AccountListState>=this.http.get<Account[]>
-  ("http://localhost:9999/CUSTOMER-SERVICE/customers")
+  (`${GATEWAY_URL}/EBANK-SERVICE/accounts`)
     .pipe(
       map(resp=>{
         return {accounts:resp, status:RequestStatus.SUCCESS}

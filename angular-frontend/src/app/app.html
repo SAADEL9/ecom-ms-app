@@ -3,10 +3,12 @@
   <ul class="navbar-nav me-auto">
     <li class="nav-item"><a class="nav-link" routerLink="/accounts">Accounts</a></li>
     @if (keycloak.hasRole('CLIENT')) {
-      <!-- add links here later: Credit request, My requests -->
+      <li class="nav-item"><a class="nav-link" routerLink="/credit">New request</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/my-requests">My requests</a></li>
     }
     @if (keycloak.hasRole('CONSEILLER')) {
-      <!-- add links here later: Requests, Dashboard -->
+      <li class="nav-item"><a class="nav-link" routerLink="/advisor/requests">Requests</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/advisor/dashboard">Dashboard</a></li>
     }
   </ul>
   <span class="navbar-text me-3">

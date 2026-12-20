@@ -1,12 +1,17 @@
 import { Routes } from '@angular/router';
 import { Accounts } from './accounts/accounts';
+import { CreditForm } from './credit/credit-form';
+import { MyRequests } from './credit/my-requests';
+import { AdvisorRequests } from './advisor/advisor-requests';
+import { Dashboard } from './advisor/dashboard';
 import { roleGuard } from './auth/role.guard';
 
 export const routes: Routes = [
+  { path: '', redirectTo: 'accounts', pathMatch: 'full' },
   { path: 'accounts', component: Accounts, canActivate: [roleGuard] },
-  // Later, when you build the pages:
-  // { path: 'credit', component: CreditForm, canActivate: [roleGuard], data: { roles: ['CLIENT'] } },
-  // { path: 'my-requests', component: MyRequests, canActivate: [roleGuard], data: { roles: ['CLIENT'] } },
-  // { path: 'advisor/requests', component: AdvisorRequests, canActivate: [roleGuard], data: { roles: ['CONSEILLER'] } },
-  // { path: 'advisor/dashboard', component: Dashboard, canActivate: [roleGuard], data: { roles: ['CONSEILLER'] } },
+  { path: 'credit', component: CreditForm, canActivate: [roleGuard], data: { roles: ['CLIENT'] } },
+  { path: 'my-requests', component: MyRequests, canActivate: [roleGuard], data: { roles: ['CLIENT'] } },
+  { path: 'advisor/requests', component: AdvisorRequests, canActivate: [roleGuard], data: { roles: ['CONSEILLER'] } },
+  { path: 'advisor/dashboard', component: Dashboard, canActivate: [roleGuard], data: { roles: ['CONSEILLER'] } },
+  { path: '**', redirectTo: 'accounts' },
 ];

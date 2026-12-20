@@ -1,0 +1,59 @@
+<div class="container py-4">
+  <h2 class="mb-3">Credit dashboard</h2>
+
+  <div class="d-flex flex-wrap gap-2 align-items-end mb-4">
+    <div>
+      <label class="form-label small mb-1" for="from">From</label>
+      <input id="from" type="date" class="form-control" [value]="from()" (input)="from.set($any($event.target).value)" />
+    </div>
+    <div>
+      <label class="form-label small mb-1" for="to">To</label>
+      <input id="to" type="date" class="form-control" [value]="to()" (input)="to.set($any($event.target).value)" />
+    </div>
+    <button class="btn btn-primary" (click)="load()">Apply</button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (stats(); as s) {
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="card text-center card-body">
+          <div class="fs-2 fw-bold text-warning">{{ s.pending }}</div>
+          <div class="text-muted">Pending</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center card-body">
+          <div class="fs-2 fw-bold text-success">{{ s.accepted }}</div>
+          <div class="text-muted">Accepted</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center card-body">
+          <div class="fs-2 fw-bold text-danger">{{ s.refused }}</div>
+          <div class="text-muted">Refused</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center card-body">
+          <div class="fs-2 fw-bold">{{ s.total }}</div>
+          <div class="text-muted">Total</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-4 text-muted">
+      Average decision time:
+      @if (s.averageDecisionSeconds !== null) {
+        <strong>{{ s.averageDecisionSeconds | number: '1.0-1' }} s</strong>
+      } @else {
+        —
+      }
+    </p>
+  } @else if (!error()) {
+    <p class="text-muted">Loading…</p>
+  }
+</div>

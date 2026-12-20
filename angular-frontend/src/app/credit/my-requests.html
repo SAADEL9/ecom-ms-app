@@ -1,0 +1,60 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">My credit requests</h2>
+    <button class="btn btn-outline-secondary btn-sm" (click)="load()">
+      <i class="bi bi-arrow-clockwise"></i> Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (requests(); as list) {
+    @if (list.length === 0) {
+      <p class="text-muted">No requests yet.</p>
+    } @else {
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Amount</th>
+            <th>Duration</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Decision</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of list; track r.reference) {
+            <tr>
+              <td>{{ r.reference }}</td>
+              <td>{{ r.amount }}</td>
+              <td>{{ r.durationMonths }} months</td>
+              <td>
+                @switch (r.status) {
+                  @case ('EN_ATTENTE') { <span class="badge bg-warning text-dark">Pending</span> }
+                  @case ('ACCEPTEE') { <span class="badge bg-success">Accepted</span> }
+                  @case ('REFUSEE') { <span class="badge bg-danger">Refused</span> }
+                }
+              </td>
+              <td>{{ r.createdAt | date: 'short' }}</td>
+              <td>
+                @if (r.decidedAt) {
+                  {{ r.decidedAt | date: 'short' }}
+                  @if (r.decisionReason) {
+                    <div class="small text-muted">{{ r.decisionReason }}</div>
+                  }
+                } @else {
+                  <span class="text-muted">—</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  } @else if (!error()) {
+    <p class="text-muted">Loading…</p>
+  }
+</div>

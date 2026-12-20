@@ -10,6 +10,23 @@ services:
     volumes:
       - keycloak_data:/opt/keycloak/data
       - ./keycloak:/opt/keycloak/data/import
-
+  credit-db:
+    image: postgres:16
+    container_name: credit-db
+    environment:
+      POSTGRES_DB: credit_db
+      POSTGRES_USER: credit
+      POSTGRES_PASSWORD: credit
+    ports:
+      - "5433:5432"
+    volumes:
+      - credit_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U credit -d credit_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 volumes:
   keycloak_data:
+  credit_db_data:
+
