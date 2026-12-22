@@ -1,3 +1,177 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global look & feel on top of Bootstrap — no extra dependencies. */
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.min.css";
+
+:root {
+  --eb-primary: #4f46e5;
+  --eb-primary-dark: #4338ca;
+  --eb-ink: #0f172a;
+  --eb-muted: #64748b;
+  --eb-border: #e2e8f0;
+  --eb-bg: #f1f5f9;
+  --eb-radius: 14px;
+  --eb-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 30px -18px rgba(15, 23, 42, .25);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--eb-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(900px 420px at 100% -10%, #e0e7ff 0%, transparent 65%),
+    radial-gradient(700px 360px at -10% 0%, #cffafe 0%, transparent 60%),
+    var(--eb-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1120px; }
+
+h2 { font-weight: 700; letter-spacing: -.025em; }
+h5 { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--eb-muted); }
+
+/* shortcut: mobile keeps the full nav and scrollable tables, no collapse/drawer; add a Bootstrap collapse + .table-responsive wrappers if phone use matters. */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  background: linear-gradient(100deg, #0f172a 0%, #1e293b 60%, #312e81 100%);
+  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, .6);
+  padding-top: .7rem;
+  padding-bottom: .7rem;
+}
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-right: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: #fff !important;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  box-shadow: 0 4px 12px -4px rgba(99, 102, 241, .8);
+}
+.navbar-nav { gap: .15rem; }
+.navbar .nav-link {
+  padding: .45rem .85rem !important;
+  border-radius: 9px;
+  color: #cbd5e1 !important;
+  font-size: .925rem;
+  font-weight: 500;
+  transition: background-color .15s ease, color .15s ease;
+}
+.navbar .nav-link:hover { color: #fff !important; background: rgba(255, 255, 255, .08); }
+.navbar .nav-link.active { color: #fff !important; background: rgba(99, 102, 241, .42); }
+.navbar .navbar-text {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: #e2e8f0;
+  font-size: .9rem;
+}
+.navbar .badge {
+  padding: .4em .65em;
+  font-size: .68rem;
+  letter-spacing: .04em;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .18);
+}
+.btn-logout {
+  color: #e2e8f0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 9px;
+  padding: .3rem .75rem;
+  font-size: .85rem;
+  font-weight: 500;
+}
+.btn-logout:hover { color: #0f172a; background: #fff; border-color: #fff; }
+.btn-logout:focus-visible, .navbar .nav-link:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+
+.card {
+  border: 1px solid var(--eb-border);
+  border-radius: var(--eb-radius);
+  background: #fff;
+  box-shadow: var(--eb-shadow);
+}
+.card-body { padding: 1.5rem; }
+.card .fs-2 { font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #334155;
+  --bs-table-border-color: #eef2f7;
+  margin-bottom: 1.5rem;
+  background: #fff;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--eb-radius);
+  box-shadow: var(--eb-shadow);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.table > :not(caption) > * > * { padding: .8rem 1rem; border-bottom: 1px solid #eef2f7; }
+.table > thead > tr > th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--eb-border);
+}
+.table > thead > tr > th:first-child { border-top-left-radius: var(--eb-radius); }
+.table > thead > tr > th:last-child { border-top-right-radius: var(--eb-radius); }
+.table > tbody > tr:last-child > td { border-bottom: 0; }
+.table > tbody > tr:hover > td { background: #f8fafc; }
+
+.form-label { margin-bottom: .35rem; font-size: .875rem; font-weight: 600; color: #334155; }
+.form-control, .form-select { border-color: #d7dee8; border-radius: 10px; padding: .55rem .8rem; }
+.form-control-sm, .form-select-sm { border-radius: 8px; padding: .35rem .65rem; font-size: .875rem; }
+.form-control:focus, .form-select:focus {
+  border-color: #a5b4fc;
+  box-shadow: 0 0 0 .25rem rgba(79, 70, 229, .15);
+}
+
+.btn { border-radius: 10px; font-weight: 600; }
+.btn-sm { border-radius: 8px; }
+.btn-primary {
+  --bs-btn-bg: var(--eb-primary);
+  --bs-btn-border-color: var(--eb-primary);
+  --bs-btn-hover-bg: var(--eb-primary-dark);
+  --bs-btn-hover-border-color: var(--eb-primary-dark);
+  --bs-btn-active-bg: var(--eb-primary-dark);
+  --bs-btn-active-border-color: var(--eb-primary-dark);
+  --bs-btn-disabled-bg: var(--eb-primary);
+  --bs-btn-disabled-border-color: var(--eb-primary);
+  --bs-btn-focus-shadow-rgb: 79, 70, 229;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
+}
+.btn-outline-secondary {
+  --bs-btn-color: #475569;
+  --bs-btn-border-color: #cbd5e1;
+  --bs-btn-hover-bg: #f1f5f9;
+  --bs-btn-hover-color: #0f172a;
+  --bs-btn-hover-border-color: #cbd5e1;
+  --bs-btn-active-bg: #e2e8f0;
+  --bs-btn-active-color: #0f172a;
+  --bs-btn-active-border-color: #cbd5e1;
+}
+
+.badge { padding: .42em .7em; border-radius: 999px; font-weight: 600; letter-spacing: .01em; }
+.alert { border: 0; border-radius: 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+.text-muted { color: var(--eb-muted) !important; }
+.text-warning { color: #d97706 !important; }

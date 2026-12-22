@@ -6,7 +6,7 @@ export interface CreditRequest {
   amount: number;
   durationMonths: number;
   status: CreditStatus;
-  channel: 'ANGULAR' | 'TELEGRAM';
+  channel: 'ANGULAR' | 'TELEGRAM' | 'DISCORD';
   createdAt: string;
   decidedAt?: string;
   decisionReason?: string;

@@ -1,3 +1,3 @@
 package com.saad.creditservice.entities;
 
-public enum Channel { ANGULAR, TELEGRAM }
+public enum Channel { ANGULAR, TELEGRAM, DISCORD }

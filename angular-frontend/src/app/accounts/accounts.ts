@@ -1,13 +1,13 @@
 import { Component ,inject} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {AsyncPipe} from '@angular/common';
+import {AsyncPipe, DatePipe, DecimalPipe} from '@angular/common';
 import {Account, AccountListState, RequestStatus} from '../model/account.model';
 import {catchError, map, Observable, of} from 'rxjs';
 import {GATEWAY_URL} from '../api';
 
 @Component({
   imports: [
-    AsyncPipe
+    AsyncPipe, DatePipe, DecimalPipe
   ],
   selector: 'app-accounts',
   styleUrl: './accounts.css',

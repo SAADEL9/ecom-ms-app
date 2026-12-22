@@ -25,7 +25,7 @@ public class SecurityConfig {
         return http
                 .csrf(c -> c.disable())
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers("/actuator/health", "/v3/api-docs/**",
+                        .requestMatchers("/actuator/health", "/mcp/**", "/v3/api-docs/**",
                                 "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter())))

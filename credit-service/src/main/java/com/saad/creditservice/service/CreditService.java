@@ -28,6 +28,15 @@ public class CreditService {
 
     @Transactional
     public CreditRequest create(String customerId, BigDecimal amount, int durationMonths, Channel channel) {
+        if (customerId == null || customerId.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "customerId is required");
+        }
+        if (amount == null || amount.compareTo(BigDecimal.ONE) < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "amount must be at least 1.00");
+        }
+        if (durationMonths < 1 || durationMonths > 360) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "durationMonths must be between 1 and 360");
+        }
         CreditRequest c = new CreditRequest();
         c.setReference(newReference());
         c.setCustomerId(customerId);
