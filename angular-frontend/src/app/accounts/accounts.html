@@ -1,5 +1,34 @@
 <div class="container py-4">
   <h2 class="mb-3">Accounts</h2>
+  @if (keycloak.hasRole('CLIENT')) {
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Discord</h5>
+        @if (discordError) {
+          <div class="alert alert-danger py-2">{{ discordError }}</div>
+        }
+        @if (discordStatus?.linked) {
+          <p class="mb-2">
+            Linked Discord ID: <span class="font-monospace">{{ discordStatus?.discordUserId }}</span>
+          </p>
+          <button class="btn btn-outline-danger btn-sm" (click)="unlinkDiscord()" [disabled]="discordBusy">
+            Unlink Discord
+          </button>
+        } @else {
+          <p class="text-muted">Link your Discord account to ask the E-Bank bot about your credits.</p>
+          <button class="btn btn-primary btn-sm" (click)="createLinkCode()" [disabled]="discordBusy">
+            Link Discord
+          </button>
+        }
+        @if (linkCode) {
+          <div class="alert alert-info mt-3 mb-0">
+            Send this command in Discord: <code>/link code:{{ linkCode.code }}</code>
+            <div class="small text-muted">This code expires at {{ linkCode.expiresAt | date: 'mediumTime' }}.</div>
+          </div>
+        }
+      </div>
+    </div>
+  }
   @if (accounts$ | async; as state) {
     @if (state.errorMessage) {
       <div class="alert alert-danger">{{ state.errorMessage }}</div>
