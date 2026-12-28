@@ -5,31 +5,47 @@ import { Accounts } from './accounts';
 import { KeycloakService } from '../auth/keycloak.service';
 
 describe('Accounts', () => {
-  let component: Accounts;
   let fixture: ComponentFixture<Accounts>;
   let http: HttpTestingController;
 
-  beforeEach(async () => {
+  async function setUp(isClient: boolean): Promise<void> {
     await TestBed.configureTestingModule({
       imports: [Accounts],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: KeycloakService, useValue: { hasRole: () => false } },
+        { provide: KeycloakService, useValue: { hasRole: (role: string) => isClient && role === 'CLIENT' } },
       ],
     }).compileComponents();
 
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Accounts);
-    component = fixture.componentInstance;
     fixture.detectChanges();
     http.expectOne((r) => r.url.endsWith('/EBANK-SERVICE/accounts')).flush([]);
+    if (isClient) {
+      http.expectOne((r) => r.url.endsWith('/api/discord/link')).flush({ linked: false, discordUserId: null });
+    }
+    fixture.detectChanges();
     await fixture.whenStable();
-  });
+  }
 
   afterEach(() => http.verify());
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should create', async () => {
+    await setUp(false);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('shows the /link command after a client clicks Link Discord', async () => {
+    await setUp(true);
+    const button = fixture.nativeElement.querySelector('button.btn-primary') as HTMLButtonElement;
+    expect(button.textContent).toContain('Link Discord');
+
+    button.click();
+    const request = http.expectOne((r) => r.url.endsWith('/api/discord/link-code') && r.method === 'POST');
+    request.flush({ code: 'ABCD2345EFGH6789', expiresAt: '2026-12-28T12:05:00Z' });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('/link code:ABCD2345EFGH6789');
   });
 });
