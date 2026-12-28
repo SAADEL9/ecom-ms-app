@@ -27,7 +27,8 @@ public class SecurityConfig {
                 .csrf(c -> c.disable())
                 .headers(h -> h.frameOptions(f -> f.sameOrigin()))   // lets the H2 console render
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers("/actuator/**", "/h2-console/**", "/mcp/**").permitAll()
+                        .requestMatchers("/actuator/**", "/h2-console/**").permitAll()
+                        .requestMatchers("/mcp", "/mcp/**").hasRole("BOT")
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter())))
                 .build();

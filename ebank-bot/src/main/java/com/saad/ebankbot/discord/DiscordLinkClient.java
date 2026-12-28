@@ -3,15 +3,10 @@ package com.saad.ebankbot.discord;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
-import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
 
-import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -38,24 +33,14 @@ public class DiscordLinkClient {
 
     private final RestClient http;
     private final String gatewayUrl;
-    private final String tokenUrl;
-    private final String clientId;
-    private final String clientSecret;
-    private final ObjectMapper mapper = new ObjectMapper();
-
-    private volatile String cachedToken;
-    private volatile Instant tokenExpiresAt = Instant.EPOCH;
+    private final BotTokenProvider tokens;
 
     public DiscordLinkClient(RestClient.Builder builder,
                              @Value("${bot.gateway-url:http://localhost:9999}") String gatewayUrl,
-                             @Value("${bot.keycloak-token-url:http://localhost:8180/realms/ebank-app-realm/protocol/openid-connect/token}") String tokenUrl,
-                             @Value("${bot.client-id:ebank-bot}") String clientId,
-                             @Value("${bot.client-secret}") String clientSecret) {
+                             BotTokenProvider tokens) {
         this.http = builder.build();
         this.gatewayUrl = gatewayUrl;
-        this.tokenUrl = tokenUrl;
-        this.clientId = clientId;
-        this.clientSecret = clientSecret;
+        this.tokens = tokens;
     }
 
     /** Returns the linked Keycloak sub for this Discord user, or empty on 404. */
@@ -107,51 +92,16 @@ public class DiscordLinkClient {
             if (e.getStatusCode().value() != 401) {
                 throw e;
             }
-            invalidateToken();
+            tokens.invalidate();
             return call.apply(botToken());
         }
     }
 
     private String botToken() {
-        if (cachedToken != null && Instant.now().isBefore(tokenExpiresAt)) {
-            return cachedToken;
-        }
-        synchronized (this) {
-            if (cachedToken != null && Instant.now().isBefore(tokenExpiresAt)) {
-                return cachedToken;
-            }
-            MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
-            form.add("grant_type", "client_credentials");
-            form.add("client_id", clientId);
-            form.add("client_secret", clientSecret);
-            try {
-                String response = http.post()
-                        .uri(tokenUrl)
-                        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
-                        .body(form)
-                        .retrieve()
-                        .body(String.class);
-                JsonNode json = mapper.readTree(response == null ? "{}" : response);
-                String token = json.path("access_token").asText("");
-                if (token.isBlank()) {
-                    throw new DiscordLinkException(502, "Bot authentication failed");
-                }
-                long expiresIn = json.path("expires_in").asLong(60);
-                cachedToken = token;
-                tokenExpiresAt = Instant.now().plusSeconds(Math.max(1, expiresIn - 30));
-                return token;
-            } catch (RestClientResponseException e) {
-                throw new DiscordLinkException(502, "Bot authentication failed");
-            } catch (RestClientException e) {
-                throw new DiscordLinkException(503, "Authentication service unavailable");
-            }
-        }
-    }
-
-    private void invalidateToken() {
-        synchronized (this) {
-            cachedToken = null;
-            tokenExpiresAt = Instant.EPOCH;
+        try {
+            return tokens.token();
+        } catch (BotTokenProvider.BotAuthException e) {
+            throw new DiscordLinkException(e.getStatus(), e.getMessage());
         }
     }
 

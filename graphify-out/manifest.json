@@ -1,0 +1,860 @@
+{
+  "analytics-service/pom.xml": {
+    "mtime": 1797777680.1459455,
+    "seen": 1798467091.5393362,
+    "ast_hash": "e0f9c6ce2da4ddf236e9d5b540b727c0",
+    "semantic_hash": "e0f9c6ce2da4ddf236e9d5b540b727c0"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/AnalyticsServiceApplication.java": {
+    "mtime": 1797777845.7029533,
+    "seen": 1798467091.539349,
+    "ast_hash": "df3ddeb4293828d479fb44b319844355",
+    "semantic_hash": "df3ddeb4293828d479fb44b319844355"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/config/AnalyticsTopology.java": {
+    "mtime": 1797777724.8239477,
+    "seen": 1798467091.5393546,
+    "ast_hash": "f94ca15029ec6de5e643390ef1881ed4",
+    "semantic_hash": "f94ca15029ec6de5e643390ef1881ed4"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/config/KafkaConfig.java": {
+    "mtime": 1797777680.1459455,
+    "seen": 1798467091.5393586,
+    "ast_hash": "ff109f364dbe84be060c91ffbb5bc53e",
+    "semantic_hash": "ff109f364dbe84be060c91ffbb5bc53e"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/config/SecurityConfig.java": {
+    "mtime": 1797777680.1459455,
+    "seen": 1798467091.5393622,
+    "ast_hash": "0b2d70c48642312a661afea089ca1cb7",
+    "semantic_hash": "0b2d70c48642312a661afea089ca1cb7"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/controller/AnalyticsController.java": {
+    "mtime": 1797777692.632946,
+    "seen": 1798467091.5393653,
+    "ast_hash": "a25bf7a2af8e6c64890f3cf18fd0dcaa",
+    "semantic_hash": "a25bf7a2af8e6c64890f3cf18fd0dcaa"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/dto/AccountStatsView.java": {
+    "mtime": 1797777680.1879454,
+    "seen": 1798467091.5393684,
+    "ast_hash": "fd185c75d07322936a3584c4eb0e124f",
+    "semantic_hash": "fd185c75d07322936a3584c4eb0e124f"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/dto/WindowStatsView.java": {
+    "mtime": 1797777680.1879454,
+    "seen": 1798467091.5393713,
+    "ast_hash": "0d769c0eb5c1021539e0796b35948e03",
+    "semantic_hash": "0d769c0eb5c1021539e0796b35948e03"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/model/AccountStats.java": {
+    "mtime": 1797777680.1879454,
+    "seen": 1798467091.5393744,
+    "ast_hash": "96bf38a14994f42c9874b7585688998b",
+    "semantic_hash": "96bf38a14994f42c9874b7585688998b"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/model/OperationEvent.java": {
+    "mtime": 1797777680.1879454,
+    "seen": 1798467091.5393772,
+    "ast_hash": "325feed9c514e154f8662c748ba09788",
+    "semantic_hash": "325feed9c514e154f8662c748ba09788"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/model/OperationType.java": {
+    "mtime": 1797777680.1809454,
+    "seen": 1798467091.5393803,
+    "ast_hash": "8fabc8c178bc9eea97af9733df0b44fa",
+    "semantic_hash": "8fabc8c178bc9eea97af9733df0b44fa"
+  },
+  "analytics-service/src/main/java/com/saad/analyticsservice/service/AnalyticsQueryService.java": {
+    "mtime": 1797777710.523947,
+    "seen": 1798467091.539384,
+    "ast_hash": "7d802cb8c4c18c3326f159af38050c3f",
+    "semantic_hash": "7d802cb8c4c18c3326f159af38050c3f"
+  },
+  "angular-frontend/angular.json": {
+    "mtime": 1794745903.363,
+    "seen": 1798467091.5393875,
+    "ast_hash": "3a7c7eeddaa36d8b688731795b7a0236",
+    "semantic_hash": "3a7c7eeddaa36d8b688731795b7a0236"
+  },
+  "angular-frontend/package.json": {
+    "mtime": 1797336297.211279,
+    "seen": 1798467091.5393903,
+    "ast_hash": "fcd3a40830e6511f15962f2f0ccc8f7d",
+    "semantic_hash": "fcd3a40830e6511f15962f2f0ccc8f7d"
+  },
+  "angular-frontend/src/app/accounts/accounts.spec.ts": {
+    "mtime": 1798465042.2689333,
+    "seen": 1798467091.5393934,
+    "ast_hash": "5a471b200c155a6686088aebf2ecdd5f",
+    "semantic_hash": "5a471b200c155a6686088aebf2ecdd5f"
+  },
+  "angular-frontend/src/app/accounts/accounts.ts": {
+    "mtime": 1798465042.2689333,
+    "seen": 1798467091.5393963,
+    "ast_hash": "f1cc0094471ccfe6ec928fa3d5315696",
+    "semantic_hash": "f1cc0094471ccfe6ec928fa3d5315696"
+  },
+  "angular-frontend/src/app/advisor/advisor-requests.ts": {
+    "mtime": 1797773357.7377393,
+    "seen": 1798467091.5393991,
+    "ast_hash": "23aa4ad53857bc7b818907ef59b776f4",
+    "semantic_hash": "23aa4ad53857bc7b818907ef59b776f4"
+  },
+  "angular-frontend/src/app/advisor/analytics-dashboard.ts": {
+    "mtime": 1797778014.9519615,
+    "seen": 1798467091.5394022,
+    "ast_hash": "71c8b2d3d3dce25930753329111970b7",
+    "semantic_hash": "71c8b2d3d3dce25930753329111970b7"
+  },
+  "angular-frontend/src/app/advisor/dashboard.ts": {
+    "mtime": 1797773362.4727397,
+    "seen": 1798467091.5394053,
+    "ast_hash": "59e7e7bef4d0c1d2f7b395e5ad6528a3",
+    "semantic_hash": "59e7e7bef4d0c1d2f7b395e5ad6528a3"
+  },
+  "angular-frontend/src/app/api.ts": {
+    "mtime": 1797773343.7957387,
+    "seen": 1798467091.5394082,
+    "ast_hash": "1f9fb3f46efb2173b7db712f50958689",
+    "semantic_hash": "1f9fb3f46efb2173b7db712f50958689"
+  },
+  "angular-frontend/src/app/app.config.ts": {
+    "mtime": 1797613602.6579583,
+    "seen": 1798467091.5394108,
+    "ast_hash": "e4deb9c3d53922b610292a458b8e164e",
+    "semantic_hash": "e4deb9c3d53922b610292a458b8e164e"
+  },
+  "angular-frontend/src/app/app.routes.ts": {
+    "mtime": 1797778014.9759614,
+    "seen": 1798467091.5394137,
+    "ast_hash": "e2e316712d5c05ed7c75b191665bdec0",
+    "semantic_hash": "e2e316712d5c05ed7c75b191665bdec0"
+  },
+  "angular-frontend/src/app/app.spec.ts": {
+    "mtime": 1797773393.3507411,
+    "seen": 1798467091.5394173,
+    "ast_hash": "b7b77fd3b20d6fc8d914a006dc6d456d",
+    "semantic_hash": "b7b77fd3b20d6fc8d914a006dc6d456d"
+  },
+  "angular-frontend/src/app/app.ts": {
+    "mtime": 1797785299.6123087,
+    "seen": 1798467091.5394201,
+    "ast_hash": "fe003a1643dce63492a68477e253e6ef",
+    "semantic_hash": "fe003a1643dce63492a68477e253e6ef"
+  },
+  "angular-frontend/src/app/auth/auth.interceptor.ts": {
+    "mtime": 1797773362.4737396,
+    "seen": 1798467091.539423,
+    "ast_hash": "e255b9e7e5d4a5f9e0a0381ec4bb68e8",
+    "semantic_hash": "e255b9e7e5d4a5f9e0a0381ec4bb68e8"
+  },
+  "angular-frontend/src/app/auth/keycloak.service.ts": {
+    "mtime": 1797614297.733966,
+    "seen": 1798467091.5394258,
+    "ast_hash": "e79cc766b627932a117fef0d4b7f8ae9",
+    "semantic_hash": "e79cc766b627932a117fef0d4b7f8ae9"
+  },
+  "angular-frontend/src/app/auth/role.guard.ts": {
+    "mtime": 1797613574.047958,
+    "seen": 1798467091.5394287,
+    "ast_hash": "3acffbc59626f773c39f75938df67ea4",
+    "semantic_hash": "3acffbc59626f773c39f75938df67ea4"
+  },
+  "angular-frontend/src/app/credit/credit-form.ts": {
+    "mtime": 1797773349.925739,
+    "seen": 1798467091.539431,
+    "ast_hash": "524b28bdfe14ea10d1967161730ac13f",
+    "semantic_hash": "524b28bdfe14ea10d1967161730ac13f"
+  },
+  "angular-frontend/src/app/credit/credit.service.spec.ts": {
+    "mtime": 1797773393.341741,
+    "seen": 1798467091.5394473,
+    "ast_hash": "b3ecb78f1abce3d5e62cf4ef03d20351",
+    "semantic_hash": "b3ecb78f1abce3d5e62cf4ef03d20351"
+  },
+  "angular-frontend/src/app/credit/credit.service.ts": {
+    "mtime": 1797773343.8057387,
+    "seen": 1798467091.5394504,
+    "ast_hash": "943d75649fcb22cc2d999c59bd24ebf2",
+    "semantic_hash": "943d75649fcb22cc2d999c59bd24ebf2"
+  },
+  "angular-frontend/src/app/credit/my-requests.ts": {
+    "mtime": 1797773349.936739,
+    "seen": 1798467091.539453,
+    "ast_hash": "ecc48c903045e264aaa61055014e0bb1",
+    "semantic_hash": "ecc48c903045e264aaa61055014e0bb1"
+  },
+  "angular-frontend/src/app/discord/discord-link.service.spec.ts": {
+    "mtime": 1798463960.589978,
+    "seen": 1798467091.539456,
+    "ast_hash": "4131b7a1e36d3d2f8fc9997f70143d70",
+    "semantic_hash": "4131b7a1e36d3d2f8fc9997f70143d70"
+  },
+  "angular-frontend/src/app/discord/discord-link.service.ts": {
+    "mtime": 1798463960.5718942,
+    "seen": 1798467091.5394588,
+    "ast_hash": "58c25cda60436cbb65322da1b60239e9",
+    "semantic_hash": "58c25cda60436cbb65322da1b60239e9"
+  },
+  "angular-frontend/src/app/model/account.model.ts": {
+    "mtime": 1794751928.626,
+    "seen": 1798467091.5394614,
+    "ast_hash": "c24d2cd55a0c086b326255a23114f992",
+    "semantic_hash": "c24d2cd55a0c086b326255a23114f992"
+  },
+  "angular-frontend/src/app/model/credit.model.ts": {
+    "mtime": 1797940213.5710053,
+    "seen": 1798467091.5394645,
+    "ast_hash": "4522818e6e3fd3d4695c60b4578f95a0",
+    "semantic_hash": "4522818e6e3fd3d4695c60b4578f95a0"
+  },
+  "angular-frontend/src/app/model/discord-link.model.ts": {
+    "mtime": 1798463960.5718942,
+    "seen": 1798467091.5394676,
+    "ast_hash": "83f22d1fc9c03449d6d9acf042512c43",
+    "semantic_hash": "83f22d1fc9c03449d6d9acf042512c43"
+  },
+  "angular-frontend/src/app/services/analytics.service.ts": {
+    "mtime": 1797778014.9479613,
+    "seen": 1798467091.5394704,
+    "ast_hash": "352a98faa7672566542357ca774338d3",
+    "semantic_hash": "352a98faa7672566542357ca774338d3"
+  },
+  "angular-frontend/src/main.ts": {
+    "mtime": 1794744729.2662642,
+    "seen": 1798467091.5394733,
+    "ast_hash": "f3983daa46dc263bf3c8d0dd448a5a01",
+    "semantic_hash": "f3983daa46dc263bf3c8d0dd448a5a01"
+  },
+  "angular-frontend/tsconfig.app.json": {
+    "mtime": 1794744729.3382642,
+    "seen": 1798467091.5394762,
+    "ast_hash": "ded1ad06ef642ba79333739b224a1671",
+    "semantic_hash": "ded1ad06ef642ba79333739b224a1671"
+  },
+  "angular-frontend/tsconfig.json": {
+    "mtime": 1794744624.9505787,
+    "seen": 1798467091.539479,
+    "ast_hash": "dbbf980a953c8196e0a769cdd8006196",
+    "semantic_hash": "dbbf980a953c8196e0a769cdd8006196"
+  },
+  "angular-frontend/tsconfig.spec.json": {
+    "mtime": 1794744729.367264,
+    "seen": 1798467091.5394819,
+    "ast_hash": "cfc04cc9471c956a1f47c5396cf5d8f4",
+    "semantic_hash": "cfc04cc9471c956a1f47c5396cf5d8f4"
+  },
+  "credit-service/mvnw": {
+    "mtime": 1797771005.4676273,
+    "seen": 1798467091.5394847,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "credit-service/pom.xml": {
+    "mtime": 1798463800.5098884,
+    "seen": 1798467091.5394876,
+    "ast_hash": "cd6a9fc1c4f08d1c35351a4fe146e217",
+    "semantic_hash": "cd6a9fc1c4f08d1c35351a4fe146e217"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/CreditServiceApplication.java": {
+    "mtime": 1797771037.875,
+    "seen": 1798467091.5394971,
+    "ast_hash": "fb71c14c215e5ccfd9d786f263e3f797",
+    "semantic_hash": "fb71c14c215e5ccfd9d786f263e3f797"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/config/SecurityConfig.java": {
+    "mtime": 1797940203.3270051,
+    "seen": 1798467091.5395002,
+    "ast_hash": "1af04530b10bf1190ae525665dd7ffad",
+    "semantic_hash": "1af04530b10bf1190ae525665dd7ffad"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/controller/CreditController.java": {
+    "mtime": 1797772134.176,
+    "seen": 1798467091.539503,
+    "ast_hash": "03470bbf060bc7a6b8c8a99abe30444b",
+    "semantic_hash": "03470bbf060bc7a6b8c8a99abe30444b"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/controller/DiscordLinkController.java": {
+    "mtime": 1798463784.1268878,
+    "seen": 1798467091.5395143,
+    "ast_hash": "e54469df32decc105dabf4d100564941",
+    "semantic_hash": "e54469df32decc105dabf4d100564941"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/dto/CreditRequestDto.java": {
+    "mtime": 1797771982.891,
+    "seen": 1798467091.5395174,
+    "ast_hash": "64a6306c429f870edefa05654b305fa1",
+    "semantic_hash": "64a6306c429f870edefa05654b305fa1"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/dto/CreditRequestResponse.java": {
+    "mtime": 1797772011.071,
+    "seen": 1798467091.5395203,
+    "ast_hash": "79bf22fdc055458c48e9449f086a56aa",
+    "semantic_hash": "79bf22fdc055458c48e9449f086a56aa"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/dto/CreditStats.java": {
+    "mtime": 1797772025.503,
+    "seen": 1798467091.539523,
+    "ast_hash": "e69dc6681291aacc5ce0f9d19f0ef4ce",
+    "semantic_hash": "e69dc6681291aacc5ce0f9d19f0ef4ce"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/dto/DecisionDto.java": {
+    "mtime": 1797771996.345,
+    "seen": 1798467091.5395257,
+    "ast_hash": "a8ebb16bfb5597c9397cfbb4f4c06ada",
+    "semantic_hash": "a8ebb16bfb5597c9397cfbb4f4c06ada"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/dto/DiscordLinkCodeResponse.java": {
+    "mtime": 1798463784.0848877,
+    "seen": 1798467091.5395284,
+    "ast_hash": "1729ab3120a85e8a21e96e3ba542e06b",
+    "semantic_hash": "1729ab3120a85e8a21e96e3ba542e06b"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/dto/DiscordLinkLookup.java": {
+    "mtime": 1798463784.0928879,
+    "seen": 1798467091.539531,
+    "ast_hash": "a2597e89ed890e83768c01105a3dcadb",
+    "semantic_hash": "a2597e89ed890e83768c01105a3dcadb"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/dto/DiscordLinkRequest.java": {
+    "mtime": 1798463784.0848877,
+    "seen": 1798467091.5395339,
+    "ast_hash": "be75f27b372dbcfc3f90c3b57cabbdfa",
+    "semantic_hash": "be75f27b372dbcfc3f90c3b57cabbdfa"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/dto/DiscordLinkResponse.java": {
+    "mtime": 1798463784.0928879,
+    "seen": 1798467091.5395367,
+    "ast_hash": "e02fa982304f81926d20fa0f04371d40",
+    "semantic_hash": "e02fa982304f81926d20fa0f04371d40"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/dto/DiscordLinkStatus.java": {
+    "mtime": 1798463784.0928879,
+    "seen": 1798467091.5395398,
+    "ast_hash": "57f8f202cfd8c7f1aa079fca1390334b",
+    "semantic_hash": "57f8f202cfd8c7f1aa079fca1390334b"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/entities/Channel.java": {
+    "mtime": 1797940203.332005,
+    "seen": 1798467091.5395422,
+    "ast_hash": "4555d727c3ce30c8c9e2958982526dac",
+    "semantic_hash": "4555d727c3ce30c8c9e2958982526dac"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/entities/CreditRequest.java": {
+    "mtime": 1797771895.708,
+    "seen": 1798467091.5395453,
+    "ast_hash": "b2044906b2fc5af8435185f28d663b9e",
+    "semantic_hash": "b2044906b2fc5af8435185f28d663b9e"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/entities/CreditStatus.java": {
+    "mtime": 1797771787.279,
+    "seen": 1798467091.539548,
+    "ast_hash": "7a1a1477d9382713133f2da19bbe0951",
+    "semantic_hash": "7a1a1477d9382713133f2da19bbe0951"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/entities/DiscordLink.java": {
+    "mtime": 1798463784.062888,
+    "seen": 1798467091.539551,
+    "ast_hash": "c74236b6d9eca070875a37f02bd03d07",
+    "semantic_hash": "c74236b6d9eca070875a37f02bd03d07"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/entities/DiscordLinkCode.java": {
+    "mtime": 1798463784.0848877,
+    "seen": 1798467091.5395536,
+    "ast_hash": "8fd283658097d3e0950643f3b85ef577",
+    "semantic_hash": "8fd283658097d3e0950643f3b85ef577"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/repository/CreditRequestRepository.java": {
+    "mtime": 1797771927.688,
+    "seen": 1798467091.539556,
+    "ast_hash": "3b831260cbcdb4c245f4ac15cf5d2025",
+    "semantic_hash": "3b831260cbcdb4c245f4ac15cf5d2025"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/repository/DiscordLinkCodeRepository.java": {
+    "mtime": 1798463784.0848877,
+    "seen": 1798467091.5395586,
+    "ast_hash": "36f4dd4b22743222a77b301a1430d553",
+    "semantic_hash": "36f4dd4b22743222a77b301a1430d553"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/repository/DiscordLinkRepository.java": {
+    "mtime": 1798463784.0848877,
+    "seen": 1798467091.5395613,
+    "ast_hash": "a0e6d9d2e4ce097ad54f57ecef0e66bb",
+    "semantic_hash": "a0e6d9d2e4ce097ad54f57ecef0e66bb"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/service/CreditMcpTools.java": {
+    "mtime": 1797940213.5590053,
+    "seen": 1798467091.5395641,
+    "ast_hash": "805030f637fec2828ce955e6850a55fd",
+    "semantic_hash": "805030f637fec2828ce955e6850a55fd"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/service/CreditService.java": {
+    "mtime": 1797940203.332005,
+    "seen": 1798467091.5395665,
+    "ast_hash": "a6758bf218ed79c2f28c6de9bbd29c3a",
+    "semantic_hash": "a6758bf218ed79c2f28c6de9bbd29c3a"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/service/DiscordLinkService.java": {
+    "mtime": 1798463784.121888,
+    "seen": 1798467091.5395691,
+    "ast_hash": "faea856f40c3b6609cc29e524abd3b9e",
+    "semantic_hash": "faea856f40c3b6609cc29e524abd3b9e"
+  },
+  "credit-service/src/main/java/com/saad/creditservice/service/FailedAttemptLimiter.java": {
+    "mtime": 1798463784.0928879,
+    "seen": 1798467091.5395715,
+    "ast_hash": "d5dfc3ebaaa96d0875ba88ad7d2d9510",
+    "semantic_hash": "d5dfc3ebaaa96d0875ba88ad7d2d9510"
+  },
+  "credit-service/src/test/java/com/saad/creditservice/CreditServiceApplicationTests.java": {
+    "mtime": 1797771037.908,
+    "seen": 1798467091.5395737,
+    "ast_hash": "dde86fef23dfb00f4c7cb147ce87c624",
+    "semantic_hash": "dde86fef23dfb00f4c7cb147ce87c624"
+  },
+  "credit-service/src/test/java/com/saad/creditservice/controller/DiscordLinkControllerTest.java": {
+    "mtime": 1798463817.508889,
+    "seen": 1798467091.5395763,
+    "ast_hash": "8ca4ae5bbe3976461895519b41ed4cb6",
+    "semantic_hash": "8ca4ae5bbe3976461895519b41ed4cb6"
+  },
+  "credit-service/src/test/java/com/saad/creditservice/service/CreditServiceTest.java": {
+    "mtime": 1797940355.9480088,
+    "seen": 1798467091.5395792,
+    "ast_hash": "f046a65a5fedb7e109ddd78dee646c00",
+    "semantic_hash": "f046a65a5fedb7e109ddd78dee646c00"
+  },
+  "credit-service/src/test/java/com/saad/creditservice/service/DiscordLinkServiceTest.java": {
+    "mtime": 1798463817.507889,
+    "seen": 1798467091.5395823,
+    "ast_hash": "e0fe4f7bbe49f79e915faf67dc2f3350",
+    "semantic_hash": "e0fe4f7bbe49f79e915faf67dc2f3350"
+  },
+  "customer-service/mvnw": {
+    "mtime": 1792494463.0803294,
+    "seen": 1798467091.539585,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "customer-service/pom.xml": {
+    "mtime": 1797940776.7760186,
+    "seen": 1798467091.5395875,
+    "ast_hash": "0e1ea5cf8b56420e38d3c5c5a32fc4ec",
+    "semantic_hash": "0e1ea5cf8b56420e38d3c5c5a32fc4ec"
+  },
+  "customer-service/src/main/java/com/saad/customerservice/CustomerServiceApplication.java": {
+    "mtime": 1792497356.293,
+    "seen": 1798467091.5395901,
+    "ast_hash": "d0e8ea907664f2c3a0ca931e30878c01",
+    "semantic_hash": "d0e8ea907664f2c3a0ca931e30878c01"
+  },
+  "customer-service/src/main/java/com/saad/customerservice/config/SecurityConfig.java": {
+    "mtime": 1797940761.8940184,
+    "seen": 1798467091.5395937,
+    "ast_hash": "b1db3e23b9ce6261b34c8d89e8a7fecb",
+    "semantic_hash": "b1db3e23b9ce6261b34c8d89e8a7fecb"
+  },
+  "customer-service/src/main/java/com/saad/customerservice/controller/CustomerController.java": {
+    "mtime": 1792497356.289,
+    "seen": 1798467091.5395966,
+    "ast_hash": "499f0934d57dbfb561148992aed3a538",
+    "semantic_hash": "499f0934d57dbfb561148992aed3a538"
+  },
+  "customer-service/src/main/java/com/saad/customerservice/entities/Customer.java": {
+    "mtime": 1792494761.654,
+    "seen": 1798467091.539599,
+    "ast_hash": "5a584d1a0e553829654da32595ebeccf",
+    "semantic_hash": "5a584d1a0e553829654da32595ebeccf"
+  },
+  "customer-service/src/main/java/com/saad/customerservice/repository/CustomerRepository.java": {
+    "mtime": 1792496292.272,
+    "seen": 1798467091.5396073,
+    "ast_hash": "6d3c2abbabe8747ce1fcb0a6e0b4142f",
+    "semantic_hash": "6d3c2abbabe8747ce1fcb0a6e0b4142f"
+  },
+  "customer-service/src/main/java/com/saad/customerservice/service/CustomerService.java": {
+    "mtime": 1794607647.196,
+    "seen": 1798467091.5396104,
+    "ast_hash": "605e37105c771174b7c4a5a919d45fe4",
+    "semantic_hash": "605e37105c771174b7c4a5a919d45fe4"
+  },
+  "customer-service/src/test/java/com/saad/customerservice/CustomerServiceApplicationTests.java": {
+    "mtime": 1792494463.079922,
+    "seen": 1798467091.5396137,
+    "ast_hash": "009f8fb072dfeb845decec1f2d78bfd0",
+    "semantic_hash": "009f8fb072dfeb845decec1f2d78bfd0"
+  },
+  "discovery-service/mvnw": {
+    "mtime": 1792941122.5809321,
+    "seen": 1798467091.5396166,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "discovery-service/pom.xml": {
+    "mtime": 1792941128.984,
+    "seen": 1798467091.539619,
+    "ast_hash": "f314d4d29c0959631f61884441450233",
+    "semantic_hash": "f314d4d29c0959631f61884441450233"
+  },
+  "discovery-service/src/main/java/com/saad/discoveryservice/DiscoveryServiceApplication.java": {
+    "mtime": 1792941169.561,
+    "seen": 1798467091.5396216,
+    "ast_hash": "7e8435d02fc89e09f176c8a50690e5bf",
+    "semantic_hash": "7e8435d02fc89e09f176c8a50690e5bf"
+  },
+  "discovery-service/src/test/java/com/saad/discoveryservice/DiscoveryServiceApplicationTests.java": {
+    "mtime": 1792941128.917,
+    "seen": 1798467091.5396242,
+    "ast_hash": "4cf7944fd9473ed0a4f73494e3846377",
+    "semantic_hash": "4cf7944fd9473ed0a4f73494e3846377"
+  },
+  "ebank-bot/mvnw": {
+    "mtime": 1794400949.7337244,
+    "seen": 1798467091.5396268,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "ebank-bot/pom.xml": {
+    "mtime": 1794688478.211,
+    "seen": 1798467091.539632,
+    "ast_hash": "ebcf6d8518ea80f8a328eaa8fb7c8bd2",
+    "semantic_hash": "ebcf6d8518ea80f8a328eaa8fb7c8bd2"
+  },
+  "ebank-bot/src/main/java/com/saad/ebankbot/EbankBotApplication.java": {
+    "mtime": 1794400966.193,
+    "seen": 1798467091.539635,
+    "ast_hash": "786e04cc5964eb35ac4bcaafe43de237",
+    "semantic_hash": "786e04cc5964eb35ac4bcaafe43de237"
+  },
+  "ebank-bot/src/main/java/com/saad/ebankbot/agents/EbankAiAgent.java": {
+    "mtime": 1798464274.8929057,
+    "seen": 1798467091.5396378,
+    "ast_hash": "df4a597742399232581b96123e087eb7",
+    "semantic_hash": "df4a597742399232581b96123e087eb7"
+  },
+  "ebank-bot/src/main/java/com/saad/ebankbot/controllers/EbankChatbotController.java": {
+    "mtime": 1794700937.154085,
+    "seen": 1798467091.5396404,
+    "ast_hash": "60ab68ebc8d5f1594819b4799c8db2e9",
+    "semantic_hash": "60ab68ebc8d5f1594819b4799c8db2e9"
+  },
+  "ebank-bot/src/main/java/com/saad/ebankbot/discord/DiscordBot.java": {
+    "mtime": 1798463863.7418907,
+    "seen": 1798467091.5396428,
+    "ast_hash": "1e1db96d03ee279e7e61055bb37dedc7",
+    "semantic_hash": "1e1db96d03ee279e7e61055bb37dedc7"
+  },
+  "ebank-bot/src/main/java/com/saad/ebankbot/discord/DiscordChatService.java": {
+    "mtime": 1798463863.7298908,
+    "seen": 1798467091.5396457,
+    "ast_hash": "2f3668d6a44311f70598533bff199112",
+    "semantic_hash": "2f3668d6a44311f70598533bff199112"
+  },
+  "ebank-bot/src/main/java/com/saad/ebankbot/discord/DiscordCommands.java": {
+    "mtime": 1798463863.7298908,
+    "seen": 1798467091.5396483,
+    "ast_hash": "d097eee9923f0473d0f6b0cd65f413d2",
+    "semantic_hash": "d097eee9923f0473d0f6b0cd65f413d2"
+  },
+  "ebank-bot/src/main/java/com/saad/ebankbot/discord/DiscordLinkClient.java": {
+    "mtime": 1798463863.7198908,
+    "seen": 1798467091.5396557,
+    "ast_hash": "8e06f9363b0f2a13c956a21b509569e3",
+    "semantic_hash": "8e06f9363b0f2a13c956a21b509569e3"
+  },
+  "ebank-bot/src/main/java/com/saad/ebankbot/discord/DiscordTools.java": {
+    "mtime": 1798463863.7298908,
+    "seen": 1798467091.5396583,
+    "ast_hash": "91935236ec5f716e9fc2f04dca6ef719",
+    "semantic_hash": "91935236ec5f716e9fc2f04dca6ef719"
+  },
+  "ebank-bot/src/main/java/com/saad/ebankbot/telegram/TelegramBot.java": {
+    "mtime": 1794700941.143085,
+    "seen": 1798467091.5396612,
+    "ast_hash": "f88be2ee6d5937c67e643596385dc2e9",
+    "semantic_hash": "f88be2ee6d5937c67e643596385dc2e9"
+  },
+  "ebank-bot/src/test/java/com/saad/ebankbot/EbankBotApplicationTests.java": {
+    "mtime": 1794400966.103,
+    "seen": 1798467091.5396638,
+    "ast_hash": "8fbe22068c7eef222bdf57d6671547cf",
+    "semantic_hash": "8fbe22068c7eef222bdf57d6671547cf"
+  },
+  "ebank-bot/src/test/java/com/saad/ebankbot/discord/DiscordChatServiceTest.java": {
+    "mtime": 1798463889.5098917,
+    "seen": 1798467091.5396667,
+    "ast_hash": "004d244dc1cf4fd18242087a234db0aa",
+    "semantic_hash": "004d244dc1cf4fd18242087a234db0aa"
+  },
+  "ebank-bot/src/test/java/com/saad/ebankbot/discord/DiscordLinkClientTest.java": {
+    "mtime": 1798463942.1238935,
+    "seen": 1798467091.5396698,
+    "ast_hash": "2e0531238750b934b7caf6ec95fde090",
+    "semantic_hash": "2e0531238750b934b7caf6ec95fde090"
+  },
+  "ebank-bot/src/test/java/com/saad/ebankbot/discord/DiscordToolsTest.java": {
+    "mtime": 1798463889.5098917,
+    "seen": 1798467091.5396721,
+    "ast_hash": "5c992f33f7c53f83b24075874d7a63c3",
+    "semantic_hash": "5c992f33f7c53f83b24075874d7a63c3"
+  },
+  "ebank-service/mvnw": {
+    "mtime": 1792934993.7135403,
+    "seen": 1798467091.5396745,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "ebank-service/pom.xml": {
+    "mtime": 1797777522.132938,
+    "seen": 1798467091.5396774,
+    "ast_hash": "0f1cc0fc9c5a07b6baf25084be16f0b7",
+    "semantic_hash": "0f1cc0fc9c5a07b6baf25084be16f0b7"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/EbankServiceApplication.java": {
+    "mtime": 1793058129.46,
+    "seen": 1798467091.5396802,
+    "ast_hash": "677a8bf30181913bf5b5400c9cc52972",
+    "semantic_hash": "677a8bf30181913bf5b5400c9cc52972"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/config/AccountSeeder.java": {
+    "mtime": 1797777008.2949135,
+    "seen": 1798467091.539683,
+    "ast_hash": "a2cbbdf69ae8e6bdcdc861951ed2972b",
+    "semantic_hash": "a2cbbdf69ae8e6bdcdc861951ed2972b"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/config/KafkaConfig.java": {
+    "mtime": 1797777294.561927,
+    "seen": 1798467091.539686,
+    "ast_hash": "1267a516fb63f98ae2512953802d24a8",
+    "semantic_hash": "1267a516fb63f98ae2512953802d24a8"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/config/SecurityConfig.java": {
+    "mtime": 1797777012.3209136,
+    "seen": 1798467091.5396883,
+    "ast_hash": "efafa504c45a266ad9d04435e486e186",
+    "semantic_hash": "efafa504c45a266ad9d04435e486e186"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/controller/EbankRestController.java": {
+    "mtime": 1792940364.65,
+    "seen": 1798467091.539691,
+    "ast_hash": "74e74f1a0ca2182d35bdab4fa800c38c",
+    "semantic_hash": "74e74f1a0ca2182d35bdab4fa800c38c"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/controller/OperationController.java": {
+    "mtime": 1797777008.2949135,
+    "seen": 1798467091.5396938,
+    "ast_hash": "429deba2c25ad847a373624d3ed0c7a2",
+    "semantic_hash": "429deba2c25ad847a373624d3ed0c7a2"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/dto/OperationRequest.java": {
+    "mtime": 1797777008.2679133,
+    "seen": 1798467091.5396965,
+    "ast_hash": "2b46a56d3ec9f5d78e533b3e386c0959",
+    "semantic_hash": "2b46a56d3ec9f5d78e533b3e386c0959"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/entities/AccountOperation.java": {
+    "mtime": 1797777008.2679133,
+    "seen": 1798467091.5396988,
+    "ast_hash": "d4dcf6933559aaf19d96dde0a42e750b",
+    "semantic_hash": "d4dcf6933559aaf19d96dde0a42e750b"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/entities/BankAccount.java": {
+    "mtime": 1792935920.281,
+    "seen": 1798467091.5397055,
+    "ast_hash": "4cd0a90c8a177e15b20fefe7cedbd0d6",
+    "semantic_hash": "4cd0a90c8a177e15b20fefe7cedbd0d6"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/entities/OperationType.java": {
+    "mtime": 1797777008.2669134,
+    "seen": 1798467091.5397084,
+    "ast_hash": "ef970ed29bc24a859880547c19aa95f3",
+    "semantic_hash": "ef970ed29bc24a859880547c19aa95f3"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/events/OperationEvent.java": {
+    "mtime": 1797777008.2679133,
+    "seen": 1798467091.539711,
+    "ast_hash": "28d7910c1a363b714f4663b6a693be3b",
+    "semantic_hash": "28d7910c1a363b714f4663b6a693be3b"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/events/OperationEventPublisher.java": {
+    "mtime": 1797777294.561927,
+    "seen": 1798467091.5397136,
+    "ast_hash": "7ece2f77ec8c64c9539e1cac62285659",
+    "semantic_hash": "7ece2f77ec8c64c9539e1cac62285659"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/feign/CustomerRestClient.java": {
+    "mtime": 1793059075.334,
+    "seen": 1798467091.5397162,
+    "ast_hash": "67e86cef9cdf187c9bee8232c6bb7115",
+    "semantic_hash": "67e86cef9cdf187c9bee8232c6bb7115"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/model/Customer.java": {
+    "mtime": 1792935394.019,
+    "seen": 1798467091.539719,
+    "ast_hash": "6b4e32ca2158f3a1da86f40a50518612",
+    "semantic_hash": "6b4e32ca2158f3a1da86f40a50518612"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/repository/AccountOperationRepository.java": {
+    "mtime": 1797777008.2679133,
+    "seen": 1798467091.5397222,
+    "ast_hash": "02d97c866420b641c11ea2e7747b3f04",
+    "semantic_hash": "02d97c866420b641c11ea2e7747b3f04"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/repository/BankAccountRepository.java": {
+    "mtime": 1792936691.75,
+    "seen": 1798467091.539725,
+    "ast_hash": "ea22bedd6ac309fb94c0fc30081e2b2e",
+    "semantic_hash": "ea22bedd6ac309fb94c0fc30081e2b2e"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/service/EbankService.java": {
+    "mtime": 1794678790.626,
+    "seen": 1798467091.539728,
+    "ast_hash": "47a665997bc7ece33de48f0d94140e00",
+    "semantic_hash": "47a665997bc7ece33de48f0d94140e00"
+  },
+  "ebank-service/src/main/java/com/saad/ebankservice/service/OperationService.java": {
+    "mtime": 1797777008.2679133,
+    "seen": 1798467091.5397308,
+    "ast_hash": "9b10aad2265734851ba91a50a6d9e3e3",
+    "semantic_hash": "9b10aad2265734851ba91a50a6d9e3e3"
+  },
+  "ebank-service/src/test/java/com/saad/ebankservice/EbankServiceApplicationTests.java": {
+    "mtime": 1792934998.756,
+    "seen": 1798467091.5397336,
+    "ast_hash": "570835c211325d871f3196f79bc2c0b5",
+    "semantic_hash": "570835c211325d871f3196f79bc2c0b5"
+  },
+  "ebank-service/src/test/java/com/saad/ebankservice/service/OperationServiceTest.java": {
+    "mtime": 1797777008.2959135,
+    "seen": 1798467091.5397365,
+    "ast_hash": "e961a656d91936ef8e1ff1fe4b60643a",
+    "semantic_hash": "e961a656d91936ef8e1ff1fe4b60643a"
+  },
+  "gateway-service/mvnw": {
+    "mtime": 1792940870.6450946,
+    "seen": 1798467091.5397391,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "gateway-service/pom.xml": {
+    "mtime": 1797335231.625,
+    "seen": 1798467091.539742,
+    "ast_hash": "56aaf4fee5fd12f8a50c9d1a4bc7cdba",
+    "semantic_hash": "56aaf4fee5fd12f8a50c9d1a4bc7cdba"
+  },
+  "gateway-service/src/main/java/com/saad/gatewayservice/GatewayServiceApplication.java": {
+    "mtime": 1793057470.457,
+    "seen": 1798467091.5397446,
+    "ast_hash": "d5212f2668c3a9365b8a17301e18d302",
+    "semantic_hash": "d5212f2668c3a9365b8a17301e18d302"
+  },
+  "gateway-service/src/main/java/com/saad/gatewayservice/config/SecurityConfig.java": {
+    "mtime": 1797335392.355,
+    "seen": 1798467091.5397472,
+    "ast_hash": "dda83676d9171847092a94d5f0e6001a",
+    "semantic_hash": "dda83676d9171847092a94d5f0e6001a"
+  },
+  "gateway-service/src/test/java/com/saad/gatewayservice/GatewayServiceApplicationTests.java": {
+    "mtime": 1792940872.819,
+    "seen": 1798467091.53975,
+    "ast_hash": "b29fbf195480586c20f3c078fa37333c",
+    "semantic_hash": "b29fbf195480586c20f3c078fa37333c"
+  },
+  "keycloak/setup-bot-client.sh": {
+    "mtime": 1798463977.1328948,
+    "seen": 1798467091.539753,
+    "ast_hash": "31d5847293bdb58fa30a0a04fc040b19",
+    "semantic_hash": "31d5847293bdb58fa30a0a04fc040b19"
+  },
+  "mvnw": {
+    "mtime": 1792494245.3036964,
+    "seen": 1798467091.539756,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "pom.xml": {
+    "mtime": 1792494251.497,
+    "seen": 1798467091.5397592,
+    "ast_hash": "8f988ac1bf040c84f00c52d7c447efc8",
+    "semantic_hash": "8f988ac1bf040c84f00c52d7c447efc8"
+  },
+  "src/main/java/com/saad/ecommsapp/EcomMsAppApplication.java": {
+    "mtime": 1792494251.519,
+    "seen": 1798467091.5397625,
+    "ast_hash": "07a74e41261a48f1069559163903cf32",
+    "semantic_hash": "07a74e41261a48f1069559163903cf32"
+  },
+  "src/test/java/com/saad/ecommsapp/EcomMsAppApplicationTests.java": {
+    "mtime": 1792494251.484,
+    "seen": 1798467091.5397654,
+    "ast_hash": "dfb8408f193bb34563ed872523054bf3",
+    "semantic_hash": "dfb8408f193bb34563ed872523054bf3"
+  },
+  "README.md": {
+    "mtime": 1798464093.504899,
+    "seen": 1798467091.539768,
+    "ast_hash": "c413a9fd6bc9fb72d16685f3cf2133e9",
+    "semantic_hash": "c413a9fd6bc9fb72d16685f3cf2133e9"
+  },
+  "angular-frontend/README.md": {
+    "mtime": 1794744624.9492617,
+    "seen": 1798467091.539771,
+    "ast_hash": "003b82dfaee355a5c83ca08f9152d7c4",
+    "semantic_hash": "003b82dfaee355a5c83ca08f9152d7c4"
+  },
+  "angular-frontend/src/app/accounts/accounts.html": {
+    "mtime": 1798465042.2699335,
+    "seen": 1798467091.5397742,
+    "ast_hash": "9b6cf2e5c0b314ca5491827a1d62cb70",
+    "semantic_hash": "9b6cf2e5c0b314ca5491827a1d62cb70"
+  },
+  "angular-frontend/src/app/advisor/advisor-requests.html": {
+    "mtime": 1797773357.7537394,
+    "seen": 1798467091.539777,
+    "ast_hash": "9c38189016ba52133ef8d903c5544128",
+    "semantic_hash": "9c38189016ba52133ef8d903c5544128"
+  },
+  "angular-frontend/src/app/advisor/dashboard.html": {
+    "mtime": 1797773357.7657394,
+    "seen": 1798467091.53978,
+    "ast_hash": "53fc69048f9be234e118850cc9bfad2d",
+    "semantic_hash": "53fc69048f9be234e118850cc9bfad2d"
+  },
+  "angular-frontend/src/app/app.html": {
+    "mtime": 1797785299.5768652,
+    "seen": 1798467091.5397828,
+    "ast_hash": "e804e090b322e0f0f743e2dc7f183935",
+    "semantic_hash": "e804e090b322e0f0f743e2dc7f183935"
+  },
+  "angular-frontend/src/app/credit/credit-form.html": {
+    "mtime": 1797773349.925739,
+    "seen": 1798467091.5397854,
+    "ast_hash": "73aa526200ac6170573e0c4bf3a81851",
+    "semantic_hash": "73aa526200ac6170573e0c4bf3a81851"
+  },
+  "angular-frontend/src/app/credit/my-requests.html": {
+    "mtime": 1797773349.936739,
+    "seen": 1798467091.5397882,
+    "ast_hash": "12422a83c5ef08effb87c065f42425b9",
+    "semantic_hash": "12422a83c5ef08effb87c065f42425b9"
+  },
+  "angular-frontend/src/index.html": {
+    "mtime": 1797785299.5768652,
+    "seen": 1798467091.539791,
+    "ast_hash": "166badeef4414253f220ed96e0784344",
+    "semantic_hash": "166badeef4414253f220ed96e0784344"
+  },
+  "docker-compose.yml": {
+    "mtime": 1797777191.7499223,
+    "seen": 1798467091.5397942,
+    "ast_hash": "76b110bd927b5cccd8a83d1e9ef3f318",
+    "semantic_hash": "76b110bd927b5cccd8a83d1e9ef3f318"
+  },
+  "gateway-service/src/main/resources/application.yml": {
+    "mtime": 1798463942.1238935,
+    "seen": 1798467091.5397975,
+    "ast_hash": "0785c0e0612deafe876245f36ca51809",
+    "semantic_hash": "0785c0e0612deafe876245f36ca51809"
+  }
+}

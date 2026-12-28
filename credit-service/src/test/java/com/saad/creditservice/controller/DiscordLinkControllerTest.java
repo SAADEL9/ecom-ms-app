@@ -95,6 +95,20 @@ class DiscordLinkControllerTest {
     }
 
     @Test
+    void mcpRequiresBotRole() throws Exception {
+        mvc.perform(post("/mcp/probe")).andExpect(status().isUnauthorized());
+        mvc.perform(post("/mcp/probe")
+                        .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CLIENT"))))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/mcp/probe")
+                        .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CONSEILLER"))))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/mcp/probe")
+                        .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_BOT"))))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void botLinksAndLooksUpDiscordUser() throws Exception {
         when(service.link("CODE", "123456789012345678"))
                 .thenReturn(new DiscordLinkResponse("sub-1", "123456789012345678", Instant.parse("2026-12-28T12:00:00Z")));

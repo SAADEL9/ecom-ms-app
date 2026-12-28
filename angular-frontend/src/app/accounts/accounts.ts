@@ -21,16 +21,7 @@ export class Accounts implements OnInit {
   protected keycloak = inject(KeycloakService);
   private discordLink = inject(DiscordLinkService);
 
-  accounts$: Observable<AccountListState> = this.http.get<Account[]>
-  (`${GATEWAY_URL}/EBANK-SERVICE/accounts`)
-    .pipe(
-      map(resp => {
-        return { accounts: resp, status: RequestStatus.SUCCESS };
-      }),
-      catchError((err, caught) => {
-        return of({ status: RequestStatus.ERROR, errorMessage: err.statusText });
-      })
-    );
+  accounts$: Observable<AccountListState> | null = null;
 
   discordStatus = signal<DiscordLinkStatus | null>(null);
   linkCode = signal<DiscordLinkCode | null>(null);
@@ -38,6 +29,18 @@ export class Accounts implements OnInit {
   discordBusy = signal(false);
 
   ngOnInit(): void {
+    if (this.keycloak.hasRole('CONSEILLER')) {
+      this.accounts$ = this.http.get<Account[]>
+      (`${GATEWAY_URL}/EBANK-SERVICE/accounts`)
+        .pipe(
+          map(resp => {
+            return { accounts: resp, status: RequestStatus.SUCCESS };
+          }),
+          catchError((err, caught) => {
+            return of({ status: RequestStatus.ERROR, errorMessage: err.statusText });
+          })
+        );
+    }
     if (this.keycloak.hasRole('CLIENT')) {
       this.loadDiscordStatus();
     }

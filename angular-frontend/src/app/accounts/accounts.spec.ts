@@ -8,20 +8,28 @@ describe('Accounts', () => {
   let fixture: ComponentFixture<Accounts>;
   let http: HttpTestingController;
 
-  async function setUp(isClient: boolean): Promise<void> {
+  async function setUp(isClient: boolean, isAdvisor = false): Promise<void> {
     await TestBed.configureTestingModule({
       imports: [Accounts],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: KeycloakService, useValue: { hasRole: (role: string) => isClient && role === 'CLIENT' } },
+        {
+          provide: KeycloakService,
+          useValue: {
+            hasRole: (role: string) =>
+              (isClient && role === 'CLIENT') || (isAdvisor && role === 'CONSEILLER'),
+          },
+        },
       ],
     }).compileComponents();
 
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Accounts);
     fixture.detectChanges();
-    http.expectOne((r) => r.url.endsWith('/EBANK-SERVICE/accounts')).flush([]);
+    if (isAdvisor) {
+      http.expectOne((r) => r.url.endsWith('/EBANK-SERVICE/accounts')).flush([]);
+    }
     if (isClient) {
       http.expectOne((r) => r.url.endsWith('/api/discord/link')).flush({ linked: false, discordUserId: null });
     }
@@ -32,7 +40,7 @@ describe('Accounts', () => {
   afterEach(() => http.verify());
 
   it('should create', async () => {
-    await setUp(false);
+    await setUp(false, true);
     expect(fixture.componentInstance).toBeTruthy();
   });
 

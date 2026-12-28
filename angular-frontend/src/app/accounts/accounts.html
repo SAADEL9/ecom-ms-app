@@ -29,34 +29,36 @@
       </div>
     </div>
   }
-  @if (accounts$ | async; as state) {
-    @if (state.errorMessage) {
-      <div class="alert alert-danger">{{ state.errorMessage }}</div>
-    } @else {
-      <table class="table align-middle">
-        <thead>
-          <tr>
-            <th>Account ID</th>
-            <th class="text-end">Balance</th>
-            <th>Type</th>
-            <th>Opened</th>
-            <th class="text-end">Customer</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (acc of state.accounts; track acc.id) {
+  @if (keycloak.hasRole('CONSEILLER')) {
+    @if (accounts$ | async; as state) {
+      @if (state.errorMessage) {
+        <div class="alert alert-danger">{{ state.errorMessage }}</div>
+      } @else {
+        <table class="table align-middle">
+          <thead>
             <tr>
-              <td class="font-monospace small">{{ acc.id }}</td>
-              <td class="text-end fw-semibold">{{ acc.balance | number: '1.2-2' }}</td>
-              <td><span class="badge bg-light text-dark border">{{ acc.type }}</span></td>
-              <td>{{ acc.createdAt | date: 'medium' }}</td>
-              <td class="text-end">{{ acc.customerId }}</td>
+              <th>Account ID</th>
+              <th class="text-end">Balance</th>
+              <th>Type</th>
+              <th>Opened</th>
+              <th class="text-end">Customer</th>
             </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (acc of state.accounts; track acc.id) {
+              <tr>
+                <td class="font-monospace small">{{ acc.id }}</td>
+                <td class="text-end fw-semibold">{{ acc.balance | number: '1.2-2' }}</td>
+                <td><span class="badge bg-light text-dark border">{{ acc.type }}</span></td>
+                <td>{{ acc.createdAt | date: 'medium' }}</td>
+                <td class="text-end">{{ acc.customerId }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    } @else {
+      <p class="text-muted">Loading…</p>
     }
-  } @else {
-    <p class="text-muted">Loading…</p>
   }
 </div>

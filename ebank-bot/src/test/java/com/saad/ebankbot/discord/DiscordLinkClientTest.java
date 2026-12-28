@@ -25,7 +25,8 @@ class DiscordLinkClientTest {
     void setUp() {
         RestClient.Builder builder = RestClient.builder();
         server = MockRestServiceServer.bindTo(builder).build();
-        client = new DiscordLinkClient(builder, GATEWAY, TOKEN_URL, "ebank-bot", "secret");
+        BotTokenProvider tokens = new BotTokenProvider(builder, TOKEN_URL, "ebank-bot", "secret");
+        client = new DiscordLinkClient(builder, GATEWAY, tokens);
         server.expect(requestTo(TOKEN_URL))
                 .andExpect(method(HttpMethod.POST))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("grant_type=client_credentials")))

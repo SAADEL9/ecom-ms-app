@@ -92,7 +92,7 @@ cd ebank-bot         && ./mvnw spring-boot:run
 cd angular-frontend && npm install && npm start
 ```
 
-`ebank-bot` connects to the three MCP servers (`customer-service` 8056, `ebank-service` 8057, `credit-service` 8059) eagerly at startup, so those services must be up before starting the bot.
+`ebank-bot` connects to the three MCP servers (`customer-service` 8056, `ebank-service` 8057, `credit-service` 8059) eagerly at startup and authenticates with its Keycloak client-credentials token, so those services and Keycloak must be up and `BOT_CLIENT_SECRET` configured before starting the bot.
 
 For a clean local Keycloak start after removing the realm volume, re-run `keycloak/setup-bot-client.sh`.
 
@@ -106,25 +106,32 @@ For a clean local Keycloak start after removing the realm volume, re-run `keyclo
 
 Link codes are stored only as SHA-256 hashes and consumed with a single atomic `UPDATE ... WHERE usedAt IS NULL AND expiresAt > now`, so a code cannot be used twice. Failed link attempts are limited to 5 per Discord user per 15 minutes. One Keycloak client (`sub` from the JWT) maps to one Discord account and vice versa.
 
-## 6. Security model of the Discord agent
+## 6. Security model
 
 - `/api/discord/link-code`, `GET /api/discord/link` and `DELETE /api/discord/link` require role `CLIENT`; the customer id is always `jwt.getSubject()`.
 - `/api/discord/link` and `/api/discord/link/{discordUserId}` require role `BOT` (client-credentials token).
+- `/mcp` and `/mcp/**` on `customer-service`, `ebank-service` and `credit-service` require a valid Keycloak JWT with role `BOT`. The bot's MCP client sends its cached client-credentials token in the `Authorization: Bearer ...` header; unauthenticated or non-`BOT` callers are rejected.
+- The legacy unauthenticated `/chat` endpoint was removed; the AI agent only runs through the Discord path with the per-user tool allowlist.
+- Customer, account and operation REST endpoints require role `CONSEILLER`; `ebank-service` propagates the caller's JWT on Feign calls to `customer-service`.
 - The bot looks up the linked client from `credit-service` on every message; there is no permanent bot-side link cache.
 - The model only receives an explicit allowlist of client credit tools: `createCreditRequest`, `myCreditRequests`, `getCreditRequest`. Advisor-only and unscoped customer/account tools are not exposed.
 - `customerId` is removed from the tool schema and injected in bot code from the backend lookup, so the model cannot pass another customer id.
 - If the lookup returns 404 or fails, no tools are exposed and the bot replies with link instructions.
 - Chat memory is keyed per Discord user and linked customer, and cleared on unlink or when the linked account changes.
 
-### Known gap (pending approval)
-
-The MCP endpoints (`/mcp/**` on `customer-service`, `ebank-service`, `credit-service`) currently permit unauthenticated requests; direct callers could invoke tools, including advisor tools, without Keycloak authentication. Proposed fix: require a valid `BOT` JWT on `/mcp/**` in all three services and send the bot's client-credentials token from the MCP client via an `Authorization: Bearer ...` request customizer.
-
 ## Tests
 
 ```bash
 # credit-service
 cd credit-service
+./mvnw test
+
+# customer-service
+cd customer-service
+./mvnw test
+
+# ebank-service
+cd ebank-service
 ./mvnw test
 
 # ebank-bot
@@ -136,4 +143,4 @@ cd angular-frontend
 npm test -- --watch=false
 ```
 
-Linking-related tests cover: valid code, expired code, reused code, concurrent single-use, wrong roles (CLIENT vs BOT), already-linked client/Discord account, rate limiting, unlink/lookup, customer-id injection, advisor-tool exclusion, unlinked/failed-lookup behaviour, and per-Discord-user memory clearing.
+Linking-related tests cover: valid code, expired code, reused code, concurrent single-use, wrong roles (CLIENT vs BOT), already-linked client/Discord account, rate limiting, unlink/lookup, customer-id injection, advisor-tool exclusion, unlinked/failed-lookup behaviour, and per-Discord-user memory clearing. Security tests cover `BOT`-only MCP access, role checks on customer/account/operation REST endpoints, Feign bearer-token propagation, bot token caching, and the MCP request customizer.

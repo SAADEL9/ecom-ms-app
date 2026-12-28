@@ -21,7 +21,7 @@ public class OperationController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('CLIENT', 'CONSEILLER')")
+    @PreAuthorize("hasRole('CONSEILLER')")
     public AccountOperation create(@Valid @RequestBody OperationRequest request) {
         return operationService.register(request.accountId(), request.type(), request.amount());
     }
