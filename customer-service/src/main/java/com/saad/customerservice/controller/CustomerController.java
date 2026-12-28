@@ -53,7 +53,8 @@ public class CustomerController {
     @PostMapping("/customers")
     @PreAuthorize("hasRole('CONSEILLER')")
     public Customer saveCustomer(@RequestBody Customer customer) {
-        return customerService.saveCustomer(customer);
+        customer.setId(null);
+        return customerService.createCustomer(customer);
     }
 
     @PutMapping("/customers/{id}/keycloak-sub")

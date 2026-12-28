@@ -44,9 +44,19 @@ Fill in:
 
 `.env` is gitignored. Never commit real tokens or secrets. The bot loads `.env` from either the repository root or `ebank-bot/`.
 
-## 2. Keycloak: BOT role and bot client
+## 2. Keycloak: realm import, BOT role and bot client
 
-The repository has **no realm export file**; the running realm must be configured with the script:
+`docker compose up -d` mounts `./keycloak` into Keycloak's import directory and starts with `--import-realm`. On a fresh Keycloak volume, `keycloak/ebank-app-realm.json` creates realm `ebank-app-realm` with roles `CLIENT`, `CONSEILLER`, `BOT`, the public `ebank-angular` client, and three fixed-UUID demo users:
+
+| Username | Role | Local demo password | Name | Email |
+|---|---|---|---|---|
+| `client1` | `CLIENT` | `client1-demo` | Client Un | `client1@ebank.test` |
+| `client2` | `CLIENT` | `client2-demo` | Client Deux | `client2@ebank.test` |
+| `conseiller1` | `CONSEILLER` | `conseiller1-demo` | Conseiller Un | `conseiller1@ebank.test` |
+
+These are synthetic local demo credentials only. The realm JSON contains no bot client secret. On a machine that already has a `keycloak_data` volume, the existing realm is kept and not re-imported.
+
+After Keycloak is ready, create/update the confidential bot client with the script:
 
 ```bash
 set -a; source .env; set +a
@@ -59,7 +69,7 @@ KEYCLOAK_ADMIN_PASSWORD=admin \
 
 The script is idempotent and:
 
-- creates realm role `BOT`;
+- ensures realm role `BOT` exists;
 - creates/updates confidential client `BOT_CLIENT_ID` (`ebank-bot` by default) with service accounts/client-credentials enabled and standard/direct-access flows disabled;
 - assigns `BOT` to the client's service account;
 - uses `BOT_CLIENT_SECRET` from the environment (updates the client secret when provided). If no secret is provided on first creation, it generates one and prints it; put that value in `.env` as `BOT_CLIENT_SECRET`.
@@ -96,7 +106,7 @@ cd angular-frontend && npm install && npm start
 
 `ebank-bot` connects to the three MCP servers (`customer-service` 8056, `ebank-service` 8057, `credit-service` 8059) eagerly at startup and authenticates with its Keycloak client-credentials token, so those services and Keycloak must be up and `BOT_CLIENT_SECRET` configured before starting the bot.
 
-For a clean local Keycloak start after removing the realm volume, re-run `keycloak/setup-bot-client.sh`.
+For a clean local Keycloak start after removing the realm volume, Keycloak re-imports `keycloak/ebank-app-realm.json`; re-run `keycloak/setup-bot-client.sh` to create the bot client.
 
 ## 5. Test Discord linking
 
@@ -111,10 +121,11 @@ Link codes are stored only as SHA-256 hashes and consumed with a single atomic `
 ## 6. Keycloak users and bank customers
 
 - `Customer` has a unique `keycloakSub` field holding the Keycloak user `sub` (the same identifier used by credit requests).
-- A `CONSEILLER` links an existing customer to a Keycloak user with `PUT /CUSTOMER-SERVICE/customers/{id}/keycloak-sub` and body `{"keycloakSub":"<sub>"}`. Customer creation (`POST /customers`) also accepts `keycloakSub`.
+- `customer-service` seeds two customers linked to the demo Keycloak users: customer `1` = `Client Un` / `client1@ebank.test` / `bf5a5512-f992-46bb-8288-73a0960597d2`, customer `2` = `Client Deux` / `client2@ebank.test` / `91a14946-9489-4dea-af0e-1945820e2454`. These UUIDs match the fixed user IDs in `keycloak/ebank-app-realm.json`.
+- `ebank-service` seeds one `CURRENT` account for each demo client (customer ids `1` and `2`).
+- A `CONSEILLER` links or changes an existing customer's Keycloak link with `PUT /CUSTOMER-SERVICE/customers/{id}/keycloak-sub` and body `{"keycloakSub":"<sub>"}`. Customer creation (`POST /customers`) also accepts `keycloakSub` for a `CONSEILLER`. Customer creation ignores any supplied `id`; the MCP create tool also ignores `keycloakSub` and any supplied `id`.
 - A `CLIENT` reads their linked customer with `GET /CUSTOMER-SERVICE/customers/me` (404 if not linked) and can only read their own `GET /customers/{id}`.
-- `ebank-service` resolves the caller's Keycloak `sub` to the numeric customer id through `customer-service`. `GET /accounts`, `GET /accounts/{id}` and `GET /operations?accountId=...` return only the linked customer's data for a `CLIENT`; ownership is checked on each account/statement. A `CONSEILLER` still sees all accounts and operations.
-- Existing seeded customers have no `keycloakSub` until a `CONSEILLER` links them. Unlinked clients receive `403` on accounts/statements; link each demo client (`sub` claim from their JWT) before testing.
+- `ebank-service` resolves the caller's Keycloak `sub` to the numeric customer id through `customer-service`. `GET /accounts`, `GET /accounts/{id}` and `GET /operations?accountId=...` return only the linked customer's data for a `CLIENT`; ownership is checked on each account/statement. A `CONSEILLER` still sees all accounts and operations. Account and operation creation remain `CONSEILLER`-only.
 - This mapping is the prerequisite for joining numeric `customerId` accounts with `sub`-based credit requests in batch processing.
 
 ## 7. Security model

@@ -77,6 +77,8 @@ class EbankSecurityTest {
                 .thenThrow(new ResponseStatusException(HttpStatus.FORBIDDEN, "not yours"));
         when(ebankService.currentCustomerId()).thenReturn(42L);
         when(operationService.byAccountForCustomer("acc-1", 42L)).thenReturn(List.of(operation));
+        when(operationService.byAccountForCustomer("acc-2", 42L))
+                .thenThrow(new ResponseStatusException(HttpStatus.FORBIDDEN, "not yours"));
 
         mvc.perform(get("/accounts")
                         .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CLIENT"))))
@@ -93,6 +95,9 @@ class EbankSecurityTest {
                         .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CLIENT"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].accountId").value("acc-1"));
+        mvc.perform(get("/operations?accountId=acc-2")
+                        .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CLIENT"))))
+                .andExpect(status().isForbidden());
 
         verify(ebankService, never()).getAllBankAccounts();
         verify(operationService, never()).byAccount(anyString());

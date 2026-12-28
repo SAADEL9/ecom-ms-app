@@ -22,7 +22,7 @@ public class AccountSeeder implements ApplicationRunner {
         if (bankAccountRepository.count() > 0) {
             return;
         }
-        for (long customerId = 1; customerId <= 3; customerId++) {
+        for (long customerId = 1; customerId <= 2; customerId++) {
             bankAccountRepository.save(BankAccount.builder()
                     .id(UUID.randomUUID().toString())
                     .createdAt(new Date())

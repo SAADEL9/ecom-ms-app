@@ -38,6 +38,14 @@ public class CustomerService {
 
     @McpTool(description = "create customer")
     public Customer saveCustomer(@McpToolParam(description = "the customer to save") Customer customer) {
+        customer.setId(null);
+        customer.setKeycloakSub(null);
+        return createCustomer(customer);
+    }
+
+    /** Shared creation path for seed data and the advisor REST endpoint. */
+    public Customer createCustomer(Customer customer) {
+        customer.setId(null);
         customer.setKeycloakSub(normalizeSub(customer.getKeycloakSub()));
         assertSubAvailable(customer);
         return customerRepository.save(customer);

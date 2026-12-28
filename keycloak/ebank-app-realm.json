@@ -1,0 +1,114 @@
+{
+  "realm": "ebank-app-realm",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "verifyEmail": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "CLIENT",
+        "description": "Bank customer",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "CONSEILLER",
+        "description": "Bank advisor",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "BOT",
+        "description": "Service account allowed to call MCP endpoints",
+        "composite": false,
+        "clientRole": false
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ebank-angular",
+      "name": "E-Bank Angular",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:4200",
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "bf5a5512-f992-46bb-8288-73a0960597d2",
+      "username": "client1",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Client",
+      "lastName": "Un",
+      "email": "client1@ebank.test",
+      "requiredActions": [],
+      "realmRoles": [
+        "CLIENT"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "client1-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "91a14946-9489-4dea-af0e-1945820e2454",
+      "username": "client2",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Client",
+      "lastName": "Deux",
+      "email": "client2@ebank.test",
+      "requiredActions": [],
+      "realmRoles": [
+        "CLIENT"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "client2-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "a9d8960b-70e1-4eb1-b3e4-3fb49214bd0a",
+      "username": "conseiller1",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Conseiller",
+      "lastName": "Un",
+      "email": "conseiller1@ebank.test",
+      "requiredActions": [],
+      "realmRoles": [
+        "CONSEILLER"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "conseiller1-demo",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

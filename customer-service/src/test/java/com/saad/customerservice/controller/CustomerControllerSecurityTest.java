@@ -4,6 +4,7 @@ import com.saad.customerservice.config.SecurityConfig;
 import com.saad.customerservice.entities.Customer;
 import com.saad.customerservice.service.CustomerService;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -18,8 +19,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.clearInvocations;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
@@ -72,7 +75,7 @@ class CustomerControllerSecurityTest {
         mvc.perform(post("/customers")
                         .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CLIENT")))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"name\":\"x\",\"email\":\"x@test\"}"))
+                        .content("{\"name\":\"x\",\"email\":\"x@test\",\"keycloakSub\":\"sub-hijack\"}"))
                 .andExpect(status().isForbidden());
         mvc.perform(put("/customers/1/keycloak-sub")
                         .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CLIENT")))
@@ -123,7 +126,7 @@ class CustomerControllerSecurityTest {
     void conseillerCanListCreateAndLinkCustomers() throws Exception {
         when(customerService.getAllCustomers())
                 .thenReturn(List.of(Customer.builder().id(1L).name("A").email("a@test").build()));
-        when(customerService.saveCustomer(any(Customer.class)))
+        when(customerService.createCustomer(any(Customer.class)))
                 .thenReturn(Customer.builder().id(2L).name("B").email("b@test").build());
         when(customerService.linkKeycloakSub(1L, "sub-1"))
                 .thenReturn(Customer.builder().id(1L).name("A").keycloakSub("sub-1").build());
@@ -144,6 +147,22 @@ class CustomerControllerSecurityTest {
                         .content("{\"keycloakSub\":\"sub-1\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.keycloakSub").value("sub-1"));
+    }
+
+    @Test
+    void restCreateIgnoresSuppliedId() throws Exception {
+        when(customerService.createCustomer(any(Customer.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+        ArgumentCaptor<Customer> captor = ArgumentCaptor.forClass(Customer.class);
+
+        mvc.perform(post("/customers")
+                        .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CONSEILLER")))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"id\":99,\"name\":\"New\",\"email\":\"new@test\"}"))
+                .andExpect(status().isOk());
+
+        verify(customerService).createCustomer(captor.capture());
+        assertNull(captor.getValue().getId());
     }
 
     @Test
