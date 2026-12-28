@@ -11,6 +11,7 @@ Spring Boot / Angular E-Bank sample with a Discord bot that can answer client qu
 | `customer-service` | 8056 | Customers REST + MCP (`/mcp`) |
 | `ebank-service` | 8057 | Accounts REST + MCP (`/mcp`) |
 | `credit-service` | 8059 | Credits REST, Discord linking REST (`/api/discord/**`), MCP (`/mcp`) |
+| `analytics-service` | 8060 | Kafka Streams analytics REST (`/analytics/**`) |
 | `ebank-bot` | 8058 | Discord bot (JDA) + AI agent |
 | `angular-frontend` | 4200 | Angular UI |
 | Keycloak | 8180 | Realm `ebank-app-realm` |
@@ -86,6 +87,7 @@ cd gateway-service   && ./mvnw spring-boot:run
 cd credit-service    && ./mvnw spring-boot:run
 cd customer-service  && ./mvnw spring-boot:run
 cd ebank-service     && ./mvnw spring-boot:run
+cd analytics-service && ./mvnw spring-boot:run
 cd ebank-bot         && ./mvnw spring-boot:run
 
 # 3. Frontend
@@ -106,13 +108,22 @@ For a clean local Keycloak start after removing the realm volume, re-run `keyclo
 
 Link codes are stored only as SHA-256 hashes and consumed with a single atomic `UPDATE ... WHERE usedAt IS NULL AND expiresAt > now`, so a code cannot be used twice. Failed link attempts are limited to 5 per Discord user per 15 minutes. One Keycloak client (`sub` from the JWT) maps to one Discord account and vice versa.
 
-## 6. Security model
+## 6. Keycloak users and bank customers
+
+- `Customer` has a unique `keycloakSub` field holding the Keycloak user `sub` (the same identifier used by credit requests).
+- A `CONSEILLER` links an existing customer to a Keycloak user with `PUT /CUSTOMER-SERVICE/customers/{id}/keycloak-sub` and body `{"keycloakSub":"<sub>"}`. Customer creation (`POST /customers`) also accepts `keycloakSub`.
+- A `CLIENT` reads their linked customer with `GET /CUSTOMER-SERVICE/customers/me` (404 if not linked) and can only read their own `GET /customers/{id}`.
+- `ebank-service` resolves the caller's Keycloak `sub` to the numeric customer id through `customer-service`. `GET /accounts`, `GET /accounts/{id}` and `GET /operations?accountId=...` return only the linked customer's data for a `CLIENT`; ownership is checked on each account/statement. A `CONSEILLER` still sees all accounts and operations.
+- Existing seeded customers have no `keycloakSub` until a `CONSEILLER` links them. Unlinked clients receive `403` on accounts/statements; link each demo client (`sub` claim from their JWT) before testing.
+- This mapping is the prerequisite for joining numeric `customerId` accounts with `sub`-based credit requests in batch processing.
+
+## 7. Security model
 
 - `/api/discord/link-code`, `GET /api/discord/link` and `DELETE /api/discord/link` require role `CLIENT`; the customer id is always `jwt.getSubject()`.
 - `/api/discord/link` and `/api/discord/link/{discordUserId}` require role `BOT` (client-credentials token).
 - `/mcp` and `/mcp/**` on `customer-service`, `ebank-service` and `credit-service` require a valid Keycloak JWT with role `BOT`. The bot's MCP client sends its cached client-credentials token in the `Authorization: Bearer ...` header; unauthenticated or non-`BOT` callers are rejected.
 - The legacy unauthenticated `/chat` endpoint was removed; the AI agent only runs through the Discord path with the per-user tool allowlist.
-- Customer, account and operation REST endpoints require role `CONSEILLER`; `ebank-service` propagates the caller's JWT on Feign calls to `customer-service`.
+- Customer listing/creation/linking, account creation and operation creation require role `CONSEILLER`. Linked `CLIENT`s can read their own customer, accounts and statements. `ebank-service` propagates the caller's JWT on Feign calls to `customer-service`.
 - The bot looks up the linked client from `credit-service` on every message; there is no permanent bot-side link cache.
 - The model only receives an explicit allowlist of client credit tools: `createCreditRequest`, `myCreditRequests`, `getCreditRequest`. Advisor-only and unscoped customer/account tools are not exposed.
 - `customerId` is removed from the tool schema and injected in bot code from the backend lookup, so the model cannot pass another customer id.
@@ -143,4 +154,4 @@ cd angular-frontend
 npm test -- --watch=false
 ```
 
-Linking-related tests cover: valid code, expired code, reused code, concurrent single-use, wrong roles (CLIENT vs BOT), already-linked client/Discord account, rate limiting, unlink/lookup, customer-id injection, advisor-tool exclusion, unlinked/failed-lookup behaviour, and per-Discord-user memory clearing. Security tests cover `BOT`-only MCP access, role checks on customer/account/operation REST endpoints, Feign bearer-token propagation, bot token caching, and the MCP request customizer.
+Linking-related tests cover: valid code, expired code, reused code, concurrent single-use, wrong roles (CLIENT vs BOT), already-linked client/Discord account, rate limiting, unlink/lookup, customer-id injection, advisor-tool exclusion, unlinked/failed-lookup behaviour, and per-Discord-user memory clearing. Security tests cover `BOT`-only MCP access, role checks on customer/account/operation REST endpoints, Feign bearer-token propagation, bot token caching, and the MCP request customizer. Customer-mapping tests cover Keycloak `sub` linking/uniqueness, own-customer access, account filtering by resolved numeric customer id, statement ownership checks, and unlinked-client rejection.

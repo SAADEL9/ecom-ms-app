@@ -1,0 +1,100 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Customers</h2>
+    <button class="btn btn-outline-secondary btn-sm" (click)="load()">
+      <i class="bi bi-arrow-clockwise"></i> Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+  @if (message()) {
+    <div class="alert alert-success">{{ message() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="create()" class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">New customer</h5>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label" for="customerName">Name</label>
+          <input id="customerName" class="form-control" formControlName="name" />
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <div class="text-danger small">Name is required.</div>
+          }
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="customerEmail">Email</label>
+          <input id="customerEmail" type="email" class="form-control" formControlName="email" />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <div class="text-danger small">A valid email is required.</div>
+          }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="customerSub">Keycloak sub (optional)</label>
+          <input id="customerSub" class="form-control" formControlName="keycloakSub" />
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-primary w-100" type="submit" [disabled]="creating()">
+            {{ creating() ? 'Creating…' : 'Create' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  @if (rows(); as list) {
+    @if (list.length === 0) {
+      <p class="text-muted">No customers yet.</p>
+    } @else {
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Keycloak sub</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of list; track customer.id) {
+            <tr>
+              <td>{{ customer.id }}</td>
+              <td>{{ customer.name }}</td>
+              <td>{{ customer.email }}</td>
+              <td>
+                @if (customer.keycloakSub) {
+                  <code class="small">{{ customer.keycloakSub }}</code>
+                } @else {
+                  <span class="badge bg-light text-dark border">Not linked</span>
+                }
+              </td>
+              <td>
+                @if (linkingId() === customer.id) {
+                  <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <input #subInput class="form-control form-control-sm w-auto"
+                           [value]="customer.keycloakSub ?? ''" placeholder="Keycloak sub" />
+                    <button class="btn btn-primary btn-sm" (click)="link(customer.id, subInput.value)"
+                            [disabled]="savingLink()">Save</button>
+                    <button class="btn btn-outline-secondary btn-sm" (click)="cancelLink()">Cancel</button>
+                  </div>
+                  @if (linkError()) {
+                    <div class="text-danger small mt-1">{{ linkError() }}</div>
+                  }
+                } @else {
+                  <button class="btn btn-outline-secondary btn-sm" (click)="startLink(customer.id)">
+                    {{ customer.keycloakSub ? 'Change link' : 'Link Keycloak' }}
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  } @else if (!error()) {
+    <p class="text-muted">Loading…</p>
+  }
+</div>

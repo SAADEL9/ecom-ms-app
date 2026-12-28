@@ -1,6 +1,75 @@
 <div class="container py-4">
   <h2 class="mb-3">Accounts</h2>
+
+  @if (keycloak.hasRole('CONSEILLER')) {
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">New account</h5>
+        @if (accountMessage()) {
+          <div class="alert alert-success py-2">{{ accountMessage() }}</div>
+        }
+        @if (accountError()) {
+          <div class="alert alert-danger py-2">{{ accountError() }}</div>
+        }
+        <form [formGroup]="accountForm" (ngSubmit)="createAccount()">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label class="form-label" for="accountCustomerId">Customer ID</label>
+              <input id="accountCustomerId" type="number" min="1" class="form-control"
+                     formControlName="customerId" />
+              @if (accountForm.controls.customerId.touched && accountForm.controls.customerId.invalid) {
+                <div class="text-danger small">Customer ID must be at least 1.</div>
+              }
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="accountType">Type</label>
+              <select id="accountType" class="form-select" formControlName="type">
+                <option value="CURRENT">CURRENT</option>
+                <option value="SAVINGS">SAVINGS</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="accountBalance">Initial balance (EUR)</label>
+              <input id="accountBalance" type="number" min="0" step="0.01" class="form-control"
+                     formControlName="balance" />
+              @if (accountForm.controls.balance.touched && accountForm.controls.balance.invalid) {
+                <div class="text-danger small">Balance cannot be negative.</div>
+              }
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-primary w-100" type="submit" [disabled]="creatingAccount()">
+                {{ creatingAccount() ? 'Creating…' : 'Create account' }}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
   @if (keycloak.hasRole('CLIENT')) {
+    @if (customerLoading()) {
+      <p class="text-muted">Loading customer profile…</p>
+    } @else if (unlinked()) {
+      <div class="alert alert-warning">
+        Your Keycloak account is not linked to a bank customer yet. Ask an advisor to link it;
+        your accounts and statements will appear here afterwards.
+      </div>
+    } @else if (linkedCustomer(); as customer) {
+      <div class="card mb-4">
+        <div class="card-body py-3 d-flex flex-wrap gap-3 justify-content-between align-items-center">
+          <div>
+            <div class="small text-muted">Linked customer</div>
+            <div class="fw-semibold">{{ customer.name }}</div>
+          </div>
+          <div class="small text-muted">{{ customer.email }}</div>
+          <span class="badge bg-light text-dark border">Customer #{{ customer.id }}</span>
+        </div>
+      </div>
+    } @else if (customerError()) {
+      <div class="alert alert-danger">{{ customerError() }}</div>
+    }
+
     <div class="card mb-4">
       <div class="card-body">
         <h5 class="card-title">Discord</h5>
@@ -29,7 +98,8 @@
       </div>
     </div>
   }
-  @if (keycloak.hasRole('CONSEILLER')) {
+
+  @if (keycloak.hasRole('CONSEILLER') || linkedCustomer()) {
     @if (accounts$ | async; as state) {
       @if (state.errorMessage) {
         <div class="alert alert-danger">{{ state.errorMessage }}</div>
@@ -42,6 +112,7 @@
               <th>Type</th>
               <th>Opened</th>
               <th class="text-end">Customer</th>
+              <th class="text-end">Operations</th>
             </tr>
           </thead>
           <tbody>
@@ -52,13 +123,69 @@
                 <td><span class="badge bg-light text-dark border">{{ acc.type }}</span></td>
                 <td>{{ acc.createdAt | date: 'medium' }}</td>
                 <td class="text-end">{{ acc.customerId }}</td>
+                <td class="text-end">
+                  @if (acc.id; as accountId) {
+                    <button class="btn btn-outline-secondary btn-sm" (click)="showOperations(accountId)">
+                      Operations
+                    </button>
+                  }
+                </td>
               </tr>
             }
           </tbody>
         </table>
       }
     } @else {
-      <p class="text-muted">Loading…</p>
+      <p class="text-muted">Loading accounts…</p>
     }
+  }
+
+  @if (selectedAccountId(); as accountId) {
+    <div class="card mt-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h5 class="mb-1">Account operations</h5>
+            <div class="small text-muted font-monospace">{{ accountId }}</div>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm" (click)="closeOperations()">Close</button>
+        </div>
+
+        @if (operationsError()) {
+          <div class="alert alert-danger mb-0">{{ operationsError() }}</div>
+        } @else if (operationsLoading()) {
+          <p class="text-muted mb-0">Loading operations…</p>
+        } @else if (operations(); as ops) {
+          @if (ops.length === 0) {
+            <p class="text-muted mb-0">No operations for this account.</p>
+          } @else {
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th class="text-end">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (op of ops; track op.id) {
+                  <tr>
+                    <td>{{ op.createdAt | date: 'medium' }}</td>
+                    <td>
+                      <span class="badge"
+                            [class.bg-danger]="op.type === 'DEBIT'"
+                            [class.bg-success]="op.type === 'CREDIT'">
+                        {{ op.type }}
+                      </span>
+                    </td>
+                    <td class="text-end">{{ op.amount | number: '1.2-2' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        }
+      </div>
+    </div>
   }
 </div>

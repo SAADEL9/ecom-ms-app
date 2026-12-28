@@ -16,4 +16,11 @@ public interface CustomerRestClient {
     {
         return new Customer(id,"not available ","not available");
     }
+
+    @GetMapping("/customers/me")
+    @CircuitBreaker(name = "customerservice", fallbackMethod = "getDefaultCurrentCustomer")
+    Customer getCurrentCustomer();
+    default Customer getDefaultCurrentCustomer(Exception e) {
+        return null;
+    }
 }

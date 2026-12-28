@@ -59,6 +59,17 @@ public class OperationService {
         return operationRepository.findByAccountIdOrderByCreatedAtDesc(accountId);
     }
 
+    @Transactional(readOnly = true)
+    public List<AccountOperation> byAccountForCustomer(String accountId, long customerId) {
+        BankAccount account = bankAccountRepository.findById(accountId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found"));
+        if (account.getCustomerId() != customerId) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Account does not belong to the current customer");
+        }
+        return operationRepository.findByAccountIdOrderByCreatedAtDesc(accountId);
+    }
+
     @Transactional
     public int demo(int count) {
         if (count < 1 || count > 200) {
