@@ -12,6 +12,14 @@ export interface CreditRequest {
   decisionReason?: string;
 }
 
+export interface CreditNotification {
+  eventId: string;
+  reference: string;
+  status: CreditStatus;
+  reason?: string;
+  decidedAt: string;
+}
+
 export interface CreditStats {
   pending: number;
   accepted: number;

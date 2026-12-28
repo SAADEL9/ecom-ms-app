@@ -4,8 +4,10 @@ import com.saad.creditservice.dto.CreditStats;
 import com.saad.creditservice.entities.Channel;
 import com.saad.creditservice.entities.CreditRequest;
 import com.saad.creditservice.entities.CreditStatus;
+import com.saad.creditservice.events.CreditDecisionEvent;
 import com.saad.creditservice.repository.CreditRequestRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +27,7 @@ import java.util.UUID;
 public class CreditService {
 
     private final CreditRequestRepository repo;
+    private final ApplicationEventPublisher events;
 
     @Transactional
     public CreditRequest create(String customerId, BigDecimal amount, int durationMonths, Channel channel) {
@@ -78,7 +81,10 @@ public class CreditService {
         c.setDecisionReason(reason);
         c.setDecidedAt(Instant.now());
         c.setDecidedBy(advisorId);
-        return repo.save(c);
+        CreditRequest saved = repo.save(c);
+        events.publishEvent(new CreditDecisionEvent(UUID.randomUUID().toString(), saved.getReference(),
+                saved.getCustomerId(), saved.getStatus(), saved.getDecisionReason(), saved.getDecidedAt()));
+        return saved;
     }
 
     /** Stats on requests whose deposit date is within [from, to] (both inclusive, both optional). */

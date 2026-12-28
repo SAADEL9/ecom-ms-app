@@ -43,4 +43,11 @@ describe('CreditService', () => {
     expect(req.request.params.get('to')).toBe('2026-12-31');
     req.flush({});
   });
+
+  it('loads notifications from /notifications', () => {
+    service.notifications().subscribe();
+    const req = http.expectOne(`${GATEWAY_URL}/CREDIT-SERVICE/notifications`);
+    expect(req.request.method).toBe('GET');
+    req.flush([]);
+  });
 });

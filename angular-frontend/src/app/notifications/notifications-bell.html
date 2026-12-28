@@ -1,0 +1,48 @@
+<div class="position-relative">
+  <button
+    type="button"
+    class="btn btn-sm btn-outline-light position-relative"
+    aria-label="Notifications"
+    [attr.aria-expanded]="open()"
+    (click)="toggle()"
+  >
+    <i class="bi bi-bell" aria-hidden="true"></i>
+    @if (notifications().length > 0) {
+      <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        {{ notifications().length }}
+      </span>
+    }
+  </button>
+
+  @if (open()) {
+    <div class="card notifications-panel shadow">
+      <div class="card-body p-2">
+        <div class="small text-muted px-2 py-1">Notifications</div>
+        @if (error()) {
+          <div class="small text-danger px-2">{{ error() }}</div>
+        } @else if (notifications().length === 0) {
+          <div class="small text-muted px-2">No notifications yet.</div>
+        } @else {
+          @for (n of notifications(); track n.eventId) {
+            <div class="notification-item px-2 py-2 border-top">
+              <div class="small fw-semibold d-flex justify-content-between gap-2">
+                <span>{{ n.reference }}</span>
+                <span
+                  class="badge"
+                  [class.bg-success]="n.status === 'ACCEPTEE'"
+                  [class.bg-danger]="n.status === 'REFUSEE'"
+                >
+                  {{ n.status === 'ACCEPTEE' ? 'Accepted' : 'Refused' }}
+                </span>
+              </div>
+              @if (n.reason) {
+                <div class="small text-muted">{{ n.reason }}</div>
+              }
+              <div class="small text-muted">{{ n.decidedAt | date: 'short' }}</div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>

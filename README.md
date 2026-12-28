@@ -10,7 +10,7 @@ Spring Boot / Angular E-Bank sample with a Discord bot that can answer client qu
 | `gateway-service` | 9999 | Spring Cloud Gateway (routes `/EBANK-SERVICE/**`, `/CREDIT-SERVICE/**`, `/api/discord/**`, ...) |
 | `customer-service` | 8056 | Customers REST + MCP (`/mcp`) |
 | `ebank-service` | 8057 | Accounts REST + MCP (`/mcp`) |
-| `credit-service` | 8059 | Credits REST, Discord linking REST (`/api/discord/**`), MCP (`/mcp`) |
+| `credit-service` | 8059 | Credits REST, client notifications (`/notifications`), Discord linking REST (`/api/discord/**`), MCP (`/mcp`) |
 | `analytics-service` | 8060 | Kafka Streams analytics REST (`/analytics/**`) |
 | `ebank-bot` | 8058 | Discord bot (JDA) + AI agent |
 | `angular-frontend` | 4200 | Angular UI |
@@ -128,7 +128,14 @@ Link codes are stored only as SHA-256 hashes and consumed with a single atomic `
 - `ebank-service` resolves the caller's Keycloak `sub` to the numeric customer id through `customer-service`. `GET /accounts`, `GET /accounts/{id}` and `GET /operations?accountId=...` return only the linked customer's data for a `CLIENT`; ownership is checked on each account/statement. A `CONSEILLER` still sees all accounts and operations. Account and operation creation remain `CONSEILLER`-only.
 - This mapping is the prerequisite for joining numeric `customerId` accounts with `sub`-based credit requests in batch processing.
 
-## 7. Security model
+## 7. Credit decision notifications
+
+- When an advisor accepts or refuses a credit request, `credit-service` publishes a `CreditDecisionEvent` to the Kafka topic `credit-decisions` after the decision transaction commits.
+- The same service consumes the topic (`credit-notifications` consumer group) and stores one `credit_notification` row per decision event. `eventId` is unique, so duplicate event deliveries are ignored (the unique constraint also covers concurrent duplicates).
+- `GET /CREDIT-SERVICE/notifications` returns only the logged-in `CLIENT`'s notifications.
+- The Angular navbar shows a notification bell for `CLIENT`s. It polls every 3 seconds and deduplicates by `eventId`, so an event received multiple times still shows a single notification with the request reference, decision and reason.
+
+## 8. Security model
 
 - `/api/discord/link-code`, `GET /api/discord/link` and `DELETE /api/discord/link` require role `CLIENT`; the customer id is always `jwt.getSubject()`.
 - `/api/discord/link` and `/api/discord/link/{discordUserId}` require role `BOT` (client-credentials token).
@@ -165,4 +172,4 @@ cd angular-frontend
 npm test -- --watch=false
 ```
 
-Linking-related tests cover: valid code, expired code, reused code, concurrent single-use, wrong roles (CLIENT vs BOT), already-linked client/Discord account, rate limiting, unlink/lookup, customer-id injection, advisor-tool exclusion, unlinked/failed-lookup behaviour, and per-Discord-user memory clearing. Security tests cover `BOT`-only MCP access, role checks on customer/account/operation REST endpoints, Feign bearer-token propagation, bot token caching, and the MCP request customizer. Customer-mapping tests cover Keycloak `sub` linking/uniqueness, own-customer access, account filtering by resolved numeric customer id, statement ownership checks, and unlinked-client rejection.
+Linking-related tests cover: valid code, expired code, reused code, concurrent single-use, wrong roles (CLIENT vs BOT), already-linked client/Discord account, rate limiting, unlink/lookup, customer-id injection, advisor-tool exclusion, unlinked/failed-lookup behaviour, and per-Discord-user memory clearing. Security tests cover `BOT`-only MCP access, role checks on customer/account/operation REST endpoints, Feign bearer-token propagation, bot token caching, and the MCP request customizer. Customer-mapping tests cover Keycloak `sub` linking/uniqueness, own-customer access, account filtering by resolved numeric customer id, statement ownership checks, and unlinked-client rejection. Notification tests cover event publication on decision, duplicate-event idempotency (existing event and unique-constraint race), client-only access to own notifications, and frontend deduplication of repeated events.
