@@ -61,7 +61,33 @@ Fill in:
 | `client2` | `CLIENT` | `client2-demo` | Client Deux | `client2@ebank.test` |
 | `conseiller1` | `CONSEILLER` | `conseiller1-demo` | Conseiller Un | `conseiller1@ebank.test` |
 
-These are synthetic local demo credentials only. The realm JSON contains no bot client secret. On a machine that already has a `keycloak_data` volume, the existing realm is kept and not re-imported.
+These are synthetic local demo credentials only. The realm JSON contains no bot client secret. On a machine that already has a `keycloak_data` volume, the existing realm is kept and not re-imported, including any changed user passwords. Restarting Keycloak does not reset passwords to the values above.
+
+If a demo login fails with `invalid_user_credentials`, reset the demo passwords through the Keycloak Admin API (or remove the `keycloak_data` volume to re-import the realm):
+
+```bash
+ADMIN_TOKEN=$(curl -sf -X POST http://localhost:8180/realms/master/protocol/openid-connect/token \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  --data-urlencode 'client_id=admin-cli' \
+  --data-urlencode 'username=admin' \
+  --data-urlencode 'password=admin' \
+  --data-urlencode 'grant_type=password' \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+
+for spec in \
+  'bf5a5512-f992-46bb-8288-73a0960597d2:client1-demo' \
+  '91a14946-9489-4dea-af0e-1945820e2454:client2-demo' \
+  'a9d8960b-70e1-4eb1-b3e4-3fb49214bd0a:conseiller1-demo'; do
+  id=${spec%%:*}
+  password=${spec#*:}
+  curl -sf -X PUT "http://localhost:8180/admin/realms/ebank-app-realm/users/$id/reset-password" \
+    -H "Authorization: Bearer $ADMIN_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d "{\"type\":\"password\",\"value\":\"$password\",\"temporary\":false}"
+done
+```
+
+The reset above sets `client1`/`client2`/`conseiller1` back to the documented local demo passwords. Keycloak only stores password hashes, so previously changed passwords cannot be recovered. Log in with the username or email and type the password manually (browser autofill may keep an old password). A Keycloak user that is not linked to a customer can still authenticate, but customer/account/statement calls return `404`; link the user to a customer as described in section 6.
 
 After Keycloak is ready, create/update the confidential bot client with the script:
 
