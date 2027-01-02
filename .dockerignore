@@ -1,0 +1,7 @@
+.git
+.idea
+graphify-out
+**/target
+angular-frontend/node_modules
+angular-frontend/dist
+.env

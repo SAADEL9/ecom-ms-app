@@ -6,6 +6,7 @@ Spring Boot / Angular E-Bank sample with a Discord bot that can answer client qu
 
 | Module | Port | Purpose |
 |---|---|---|
+| `config-service` | 8888 | Spring Cloud Config Server (`config-repo/`) |
 | `discovery-service` | 8761 | Eureka |
 | `gateway-service` | 9999 | Spring Cloud Gateway (routes `/EBANK-SERVICE/**`, `/CREDIT-SERVICE/**`, `/api/discord/**`, ...) |
 | `customer-service` | 8056 | Customers REST + MCP (`/mcp`) |
@@ -86,10 +87,29 @@ Existing clients (`ebank-angular`, etc.) and existing roles (`CLIENT`, `CONSEILL
 
 ## 4. Start the system
 
+### Everything in Docker Compose
+
+```bash
+# builds and starts config-service, discovery-service, gateway-service,
+# customer-service, ebank-service, credit-service, analytics-service, ebank-bot,
+# angular-frontend, plus keycloak, credit-db and kafka
+docker compose up -d --build
+
+# check health
+docker compose ps
+```
+
+The services read their centralized defaults from `config-repo/` through `config-service`; Compose environment variables override container hostnames (`config-service`, `discovery-service`, `keycloak`, `credit-db`, `kafka`). Kafka is reachable on `localhost:9092` from the host and `kafka:19092` from containers. The frontend is served at http://localhost:4200 by nginx.
+
+Run the Keycloak bot-client script once Keycloak answers on 8180 (see section 2). On a fresh Keycloak volume, `ebank-bot` keeps retrying until the bot client exists, or you can run `docker compose up -d ebank-bot` after the script.
+
+### Locally (without building images)
+
 ```bash
 # 1. Infrastructure (Docker Desktop)
-docker compose up -d
-# wait until credit-db and kafka are healthy and Keycloak answers on 8180
+docker compose up -d keycloak credit-db kafka
+# optional: start config-service and enable the config client on each service
+# (cd config-service && ./mvnw spring-boot:run; export SPRING_CLOUD_CONFIG_ENABLED=true)
 
 # 2. Backend (start in this order; discovery and gateway first)
 cd discovery-service && ./mvnw spring-boot:run
