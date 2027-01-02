@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 import java.util.Date;
 import java.util.UUID;
 
-/** Seeds demo accounts only when the H2 database is empty; no Feign call here. */
+/** Seeds demo accounts only when the database is empty; no Feign call here. */
 @Component
 @RequiredArgsConstructor
 public class AccountSeeder implements ApplicationRunner {

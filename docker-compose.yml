@@ -79,6 +79,40 @@ services:
       timeout: 3s
       retries: 10
 
+  customer-db:
+    image: postgres:16
+    container_name: customer-db
+    environment:
+      POSTGRES_DB: customer_db
+      POSTGRES_USER: customer
+      POSTGRES_PASSWORD: customer
+    ports:
+      - "5434:5432"
+    volumes:
+      - customer_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U customer -d customer_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ebank-db:
+    image: postgres:16
+    container_name: ebank-db
+    environment:
+      POSTGRES_DB: ebank_db
+      POSTGRES_USER: ebank
+      POSTGRES_PASSWORD: ebank
+    ports:
+      - "5435:5432"
+    volumes:
+      - ebank_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ebank -d ebank_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   kafka:
     image: apache/kafka:3.9.0
     container_name: kafka
@@ -138,10 +172,15 @@ services:
       - "8056:8056"
     environment:
       <<: *spring-env
+      SPRING_DATASOURCE_URL: jdbc:postgresql://customer-db:5432/customer_db
+      SPRING_DATASOURCE_USERNAME: customer
+      SPRING_DATASOURCE_PASSWORD: customer
     depends_on:
       config-service:
         condition: service_healthy
       discovery-service:
+        condition: service_healthy
+      customer-db:
         condition: service_healthy
     healthcheck:
       test: [ "CMD-SHELL", "curl -fsS http://localhost:8056/actuator/health >/dev/null || exit 1" ]
@@ -160,12 +199,17 @@ services:
       - "8057:8057"
     environment:
       <<: *spring-env
+      SPRING_DATASOURCE_URL: jdbc:postgresql://ebank-db:5432/ebank_db
+      SPRING_DATASOURCE_USERNAME: ebank
+      SPRING_DATASOURCE_PASSWORD: ebank
     depends_on:
       config-service:
         condition: service_healthy
       discovery-service:
         condition: service_healthy
       customer-service:
+        condition: service_healthy
+      ebank-db:
         condition: service_healthy
       kafka:
         condition: service_healthy
@@ -283,3 +327,5 @@ services:
 volumes:
   keycloak_data:
   credit_db_data:
+  customer_db_data:
+  ebank_db_data:

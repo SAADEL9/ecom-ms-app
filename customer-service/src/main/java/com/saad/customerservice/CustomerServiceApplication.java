@@ -18,16 +18,20 @@ public class CustomerServiceApplication {
 	@Bean
 	ApplicationRunner seedDemoCustomers(CustomerService customerService) {
 		return (ApplicationArguments args) -> {
-			customerService.createCustomer(Customer.builder()
-					.name("Client Un")
-					.email("client1@ebank.test")
-					.keycloakSub("bf5a5512-f992-46bb-8288-73a0960597d2")
-					.build());
-			customerService.createCustomer(Customer.builder()
-					.name("Client Deux")
-					.email("client2@ebank.test")
-					.keycloakSub("91a14946-9489-4dea-af0e-1945820e2454")
-					.build());
+			seedCustomer(customerService, "Client Un", "client1@ebank.test",
+					"bf5a5512-f992-46bb-8288-73a0960597d2");
+			seedCustomer(customerService, "Client Deux", "client2@ebank.test",
+					"91a14946-9489-4dea-af0e-1945820e2454");
 		};
+	}
+
+	private static void seedCustomer(CustomerService customerService, String name, String email, String keycloakSub) {
+		if (customerService.findByKeycloakSub(keycloakSub).isEmpty()) {
+			customerService.createCustomer(Customer.builder()
+					.name(name)
+					.email(email)
+					.keycloakSub(keycloakSub)
+					.build());
+		}
 	}
 }

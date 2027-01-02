@@ -17,6 +17,8 @@ Spring Boot / Angular E-Bank sample with a Discord bot that can answer client qu
 | `angular-frontend` | 4200 | Angular UI |
 | Keycloak | 8180 | Realm `ebank-app-realm` |
 | PostgreSQL `credit-db` | 5433 | `credit_db` database |
+| PostgreSQL `customer-db` | 5434 | `customer_db` database |
+| PostgreSQL `ebank-db` | 5435 | `ebank_db` database |
 | Kafka | 9092 | Compose service |
 
 ## Prerequisites
@@ -92,14 +94,14 @@ Existing clients (`ebank-angular`, etc.) and existing roles (`CLIENT`, `CONSEILL
 ```bash
 # builds and starts config-service, discovery-service, gateway-service,
 # customer-service, ebank-service, credit-service, analytics-service, ebank-bot,
-# angular-frontend, plus keycloak, credit-db and kafka
+# angular-frontend, plus keycloak, credit-db, customer-db, ebank-db and kafka
 docker compose up -d --build
 
 # check health
 docker compose ps
 ```
 
-The services read their centralized defaults from `config-repo/` through `config-service`; Compose environment variables override container hostnames (`config-service`, `discovery-service`, `keycloak`, `credit-db`, `kafka`). Kafka is reachable on `localhost:9092` from the host and `kafka:19092` from containers. The frontend is served at http://localhost:4200 by nginx.
+The services read their centralized defaults from `config-repo/` through `config-service`; Compose environment variables override container hostnames (`config-service`, `discovery-service`, `keycloak`, `credit-db`, `customer-db`, `ebank-db`, `kafka`). Kafka is reachable on `localhost:9092` from the host and `kafka:19092` from containers. The frontend is served at http://localhost:4200 by nginx.
 
 Run the Keycloak bot-client script once Keycloak answers on 8180 (see section 2). On a fresh Keycloak volume, `ebank-bot` keeps retrying until the bot client exists, or you can run `docker compose up -d ebank-bot` after the script.
 
@@ -107,7 +109,7 @@ Run the Keycloak bot-client script once Keycloak answers on 8180 (see section 2)
 
 ```bash
 # 1. Infrastructure (Docker Desktop)
-docker compose up -d keycloak credit-db kafka
+docker compose up -d keycloak credit-db customer-db ebank-db kafka
 # optional: start config-service and enable the config client on each service
 # (cd config-service && ./mvnw spring-boot:run; export SPRING_CLOUD_CONFIG_ENABLED=true)
 
@@ -191,5 +193,7 @@ cd ebank-bot
 cd angular-frontend
 npm test -- --watch=false
 ```
+
+`customer-service` and `ebank-service` tests use an in-memory H2 database; `credit-service` integration tests need `credit-db` running on port 5433.
 
 Linking-related tests cover: valid code, expired code, reused code, concurrent single-use, wrong roles (CLIENT vs BOT), already-linked client/Discord account, rate limiting, unlink/lookup, customer-id injection, advisor-tool exclusion, unlinked/failed-lookup behaviour, and per-Discord-user memory clearing. Security tests cover `BOT`-only MCP access, role checks on customer/account/operation REST endpoints, Feign bearer-token propagation, bot token caching, and the MCP request customizer. Customer-mapping tests cover Keycloak `sub` linking/uniqueness, own-customer access, account filtering by resolved numeric customer id, statement ownership checks, and unlinked-client rejection. Notification tests cover event publication on decision, duplicate-event idempotency (existing event and unique-constraint race), client-only access to own notifications, and frontend deduplication of repeated events.
