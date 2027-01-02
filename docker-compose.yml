@@ -113,6 +113,23 @@ services:
       timeout: 3s
       retries: 10
 
+  releve-db:
+    image: postgres:16
+    container_name: releve-db
+    environment:
+      POSTGRES_DB: releve_db
+      POSTGRES_USER: releve
+      POSTGRES_PASSWORD: releve
+    ports:
+      - "5436:5432"
+    volumes:
+      - releve_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U releve -d releve_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   kafka:
     image: apache/kafka:3.9.0
     container_name: kafka
@@ -219,6 +236,42 @@ services:
       timeout: 3s
       retries: 20
       start_period: 20s
+
+  releve-service:
+    build:
+      <<: *app-build
+      args:
+        MODULE: releve-service
+    container_name: releve-service
+    ports:
+      - "8061:8061"
+    environment:
+      <<: *spring-env
+      SPRING_DATASOURCE_URL: jdbc:postgresql://releve-db:5432/releve_db
+      SPRING_DATASOURCE_USERNAME: releve
+      SPRING_DATASOURCE_PASSWORD: releve
+      RELEVE_KEYCLOAK_TOKEN_URL: http://keycloak:8080/realms/ebank-app-realm/protocol/openid-connect/token
+      RELEVE_CLIENT_ID: ${RELEVE_CLIENT_ID:-releve-service}
+      RELEVE_CLIENT_SECRET: ${RELEVE_CLIENT_SECRET:-}
+    depends_on:
+      config-service:
+        condition: service_healthy
+      discovery-service:
+        condition: service_healthy
+      releve-db:
+        condition: service_healthy
+      ebank-service:
+        condition: service_healthy
+      customer-service:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -fsS http://localhost:8061/actuator/health >/dev/null || exit 1" ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 25s
 
   credit-service:
     build:
@@ -329,3 +382,4 @@ volumes:
   credit_db_data:
   customer_db_data:
   ebank_db_data:
+  releve_db_data:

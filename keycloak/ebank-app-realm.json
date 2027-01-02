@@ -27,6 +27,12 @@
         "description": "Service account allowed to call MCP endpoints",
         "composite": false,
         "clientRole": false
+      },
+      {
+        "name": "RELEVE_SERVICE",
+        "description": "Service account allowed to read internal statement endpoints",
+        "composite": false,
+        "clientRole": false
       }
     ]
   },

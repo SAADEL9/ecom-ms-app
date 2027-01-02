@@ -38,6 +38,8 @@ public class SecurityConfig {
                         .pathMatchers("/actuator/health").permitAll()
                         .pathMatchers("/ANALYTICS-SERVICE/**").hasRole("CONSEILLER")
                         .pathMatchers("/CREDIT-SERVICE/**").hasAnyRole("CLIENT", "CONSEILLER")
+                        .pathMatchers(HttpMethod.POST, "/RELEVE-SERVICE/statements/jobs").hasRole("CONSEILLER")
+                        .pathMatchers(HttpMethod.GET, "/RELEVE-SERVICE/statements/**").hasRole("CLIENT")
                         .anyExchange().authenticated())
                 .oauth2ResourceServer(o -> o.jwt(j ->
                         j.jwtAuthenticationConverter(jwtConverter())))

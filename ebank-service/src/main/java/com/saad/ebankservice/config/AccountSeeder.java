@@ -5,6 +5,7 @@ import com.saad.ebankservice.repository.BankAccountRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
@@ -12,6 +13,7 @@ import java.util.UUID;
 
 /** Seeds demo accounts only when the database is empty; no Feign call here. */
 @Component
+@Order(0)
 @RequiredArgsConstructor
 public class AccountSeeder implements ApplicationRunner {
 

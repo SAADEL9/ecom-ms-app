@@ -1,0 +1,148 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Mes relevés</h2>
+    <button class="btn btn-outline-secondary btn-sm" (click)="load()">
+      <i class="bi bi-arrow-clockwise"></i> Actualiser
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (statements(); as list) {
+    @if (list.length === 0) {
+      <p class="text-muted">Aucun relevé disponible pour le moment.</p>
+    } @else {
+      @for (group of groups(); track group.accountId) {
+        <div class="card mb-4">
+          <div class="card-body pb-2">
+            <h5 class="mb-1">Compte</h5>
+            <div class="font-monospace small">{{ group.accountId }}</div>
+          </div>
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th>Mois</th>
+                <th class="text-end">Solde d'ouverture</th>
+                <th class="text-end">Total crédits</th>
+                <th class="text-end">Total débits</th>
+                <th class="text-end">Solde de clôture</th>
+                <th class="text-end">Détail</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (statement of group.statements; track statement.id) {
+                <tr>
+                  <td>{{ statement.month }}</td>
+                  <td class="text-end">{{ statement.openingBalance | number: '1.2-2' }} EUR</td>
+                  <td class="text-end text-success">{{ statement.totalCredits | number: '1.2-2' }} EUR</td>
+                  <td class="text-end text-danger">{{ statement.totalDebits | number: '1.2-2' }} EUR</td>
+                  <td class="text-end fw-semibold">{{ statement.closingBalance | number: '1.2-2' }} EUR</td>
+                  <td class="text-end">
+                    <button class="btn btn-outline-secondary btn-sm" (click)="select(statement.id)">
+                      Voir
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  } @else if (!error()) {
+    <p class="text-muted">Chargement des relevés…</p>
+  }
+
+  @if (selectedId() !== null) {
+    <div class="card mt-4">
+      <div class="card-body">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-start mb-3">
+          <div>
+            <h5 class="mb-1">Détail du relevé</h5>
+            @if (detail(); as d) {
+              <div>Compte <span class="font-monospace">{{ d.accountId }}</span> — {{ d.month }}</div>
+            }
+          </div>
+          <div class="d-flex gap-2">
+            @if (detail(); as d) {
+              <button class="btn btn-primary btn-sm" (click)="downloadPdf(d.id)" [disabled]="pdfLoading()">
+                <i class="bi bi-file-earmark-pdf"></i>
+                {{ pdfLoading() ? 'Téléchargement…' : 'Télécharger le PDF' }}
+              </button>
+            }
+            <button class="btn btn-outline-secondary btn-sm" (click)="closeDetail()">Fermer</button>
+          </div>
+        </div>
+
+        @if (detailError()) {
+          <div class="alert alert-danger">{{ detailError() }}</div>
+        }
+        @if (pdfError()) {
+          <div class="alert alert-danger">{{ pdfError() }}</div>
+        }
+
+        @if (detailLoading()) {
+          <p class="text-muted mb-0">Chargement du détail…</p>
+        } @else if (detail(); as d) {
+          <div class="row g-3 mb-3">
+            <div class="col-md-3">
+              <div class="border rounded p-3 h-100">
+                <div class="small text-muted">Solde d'ouverture</div>
+                <div class="fw-semibold">{{ d.openingBalance | number: '1.2-2' }} EUR</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="border rounded p-3 h-100">
+                <div class="small text-muted">Total crédits</div>
+                <div class="fw-semibold text-success">{{ d.totalCredits | number: '1.2-2' }} EUR</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="border rounded p-3 h-100">
+                <div class="small text-muted">Total débits</div>
+                <div class="fw-semibold text-danger">{{ d.totalDebits | number: '1.2-2' }} EUR</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="border rounded p-3 h-100">
+                <div class="small text-muted">Solde de clôture</div>
+                <div class="fw-semibold">{{ d.closingBalance | number: '1.2-2' }} EUR</div>
+              </div>
+            </div>
+          </div>
+
+          @if (d.operations.length === 0) {
+            <p class="text-muted mb-0">Aucune opération sur ce mois.</p>
+          } @else {
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th class="text-end">Montant</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (op of d.operations; track op.id) {
+                  <tr>
+                    <td>{{ op.operationDate | date: 'dd/MM/yyyy HH:mm' }}</td>
+                    <td>
+                      <span class="badge"
+                            [class.bg-success]="op.type === 'CREDIT'"
+                            [class.bg-danger]="op.type === 'DEBIT'">
+                        {{ op.type === 'CREDIT' ? 'Crédit' : 'Débit' }}
+                      </span>
+                    </td>
+                    <td class="text-end">{{ op.amount | number: '1.2-2' }} EUR</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>
